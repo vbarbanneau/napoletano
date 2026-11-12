@@ -1,0 +1,83 @@
+---
+import { Icon } from "astro-icon/components";
+import EnTetePage from "@/components/EnTetePage.astro";
+import Photo from "@/components/Photo.astro";
+import Base from "@/layouts/Base.astro";
+import { getHoraires, getInfos } from "@/lib/donnees";
+import { heureFr, resumeJours } from "@/lib/horaires";
+
+const infos = await getInfos();
+const horaires = await getHoraires();
+const { restaurantId, url } = infos.reservation;
+---
+
+<Base
+  titre="Réserver une table | Napoletano, Deauville"
+  description={`Réservez votre table au Napoletano, restaurant italien à Deauville, en ligne ou par téléphone au ${infos.telephone}.`}
+  imagePartage="salle-banquettes"
+>
+  <EnTetePage surtitre="Réservation" titre="Réserver une table">
+    <p>
+      En ligne avec {infos.reservation.service}, ou par téléphone au{" "}
+      <a href={`tel:${infos.telephoneInternational}`} class="lien-souligne chiffres whitespace-nowrap">{infos.telephone}</a>.
+    </p>
+  </EnTetePage>
+
+  <div class="conteneur pb-section">
+    <div class="grille gap-y-12">
+      <section class="col-span-12 lg:col-span-5" aria-labelledby="t-en-ligne">
+        <div class="carte-resa">
+          <h2 id="t-en-ligne" class="text-2xl text-marine">En ligne</h2>
+          <p class="mt-3 text-sm opacity-85">
+            Choisissez le jour, l’heure et le nombre de couverts. Le module de réservation s’ouvre sur cette page ; s’il
+            ne s’affiche pas, utilisez le lien ci-dessous.
+          </p>
+          <a href={url} class="bouton bouton-plein mt-6" rel="noopener" data-lien-zenchef>
+            <Icon name="lucide:calendar-check" class="size-4" aria-hidden="true" />
+            Réserver en ligne
+          </a>
+
+          <h2 class="mt-12 text-2xl text-marine">Par téléphone</h2>
+          <a href={`tel:${infos.telephoneInternational}`} class="bouton bouton-marine mt-4">
+            <Icon name="lucide:phone" class="size-4" aria-hidden="true" />
+            <span class="chiffres">{infos.telephone}</span>
+          </a>
+
+          <h2 class="surtitre mt-12 text-pomodoro">Horaires</h2>
+          <p class="mt-3 font-medium text-marine">{resumeJours(horaires)}</p>
+          <ul class="mt-2 text-sm">
+            {
+              horaires.services.map((s) => (
+                <li class="chiffres">
+                  {s.nom}&nbsp;: {heureFr(s.debut)} – {heureFr(s.fin)}
+                </li>
+              ))
+            }
+          </ul>
+          {/* TODO(contenu): conditions pour les groupes, privatisation, terrasse : rien sur l'ancien site (point 12). */}
+        </div>
+      </section>
+
+      <div class="col-span-12 lg:col-span-6 lg:col-start-7">
+        <Photo
+          nom="salle-banquettes"
+          sizes="(min-width: 64rem) 46vw, 100vw"
+          class="relative aspect-[4/5]"
+          position="50% 50%"
+          priorite
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- Module Zenchef, configuration identique à l'ancien site. -->
+  <div class="zc-widget-config" data-restaurant={restaurantId} data-open="2000"></div>
+  <script is:inline async src="https://sdk.zenchef.com/v1/sdk.min.js"></script>
+</Base>
+
+<style>
+  .carte-resa {
+    border-top: 1px solid color-mix(in oklab, var(--color-marine) 25%, transparent);
+    padding-top: 1.5rem;
+  }
+</style>

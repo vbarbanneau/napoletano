@@ -1,0 +1,26 @@
+# Source : page MENU de l'ancien site (image « 1.png »).
+titre: Insalata di antipasti
+ordre: 2
+groupe: cucina
+plats:
+  - nom: Grande verdura
+    prix: "15"
+    description: Roquette, tomates confites, poivrons et aubergines grillés, artichauts à la romaine
+  - nom: Verdura e Parma
+    prix: "19"
+    description: Roquette, tomates confites, poivrons et aubergines grillés, artichauts à la romaine, jambon de parme DOP
+  - nom: Verdura e bresaola
+    prix: "19"
+    description: Roquette, tomates confites, poivrons et aubergines grillés, artichauts à la romaine, bresaola
+  - nom: Verdura e mortadella
+    prix: "17"
+    description: Roquette, tomates confites, poivrons et aubergines grillés, artichauts à la romaine, mortadelle IGP à la pistache
+  - nom: Verdura e burratina
+    prix: "17"
+    description: Roquette, tomates confites, poivrons et aubergines grillés, artichauts à la romaine, burratina
+  - nom: Verdura bresaola e burratina
+    prix: "22"
+    description: Roquette, tomates confites, poivrons et aubergines grillés, artichauts à la romaine, burratina, bresaola
+  - nom: Verdura Parma e burratina
+    prix: "22"
+    description: Roquette, tomates confites, poivrons et aubergines grillés, artichauts à la romaine, burratina, jambon de parme DOP

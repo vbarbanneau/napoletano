@@ -1,0 +1,109 @@
+---
+import { getImage } from "astro:assets";
+import { ClientRouter } from "astro:transitions";
+import frauncesItalique from "@fontsource-variable/fraunces/files/fraunces-latin-opsz-italic.woff2?url";
+import frauncesNormal from "@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url";
+import instrumentNormal from "@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url";
+import barlet from "@/assets/fonts/barlet.woff2?url";
+import BarreMobile from "@/components/BarreMobile.astro";
+import Entete from "@/components/Entete.astro";
+import PiedDePage from "@/components/PiedDePage.astro";
+import { getHoraires, getInfos } from "@/lib/donnees";
+import { horairesClient } from "@/lib/horaires";
+import { jsonLdRestaurant } from "@/lib/jsonld";
+import { estApercu, lien } from "@/lib/liens";
+import { type NomPhoto, photo } from "@/lib/photos";
+import "@/styles/global.css";
+
+interface Props {
+  titre: string;
+  description: string;
+  /** Photo utilisée pour l'image de partage (Open Graph). */
+  imagePartage?: NomPhoto;
+  surHero?: boolean;
+  /** JSON-LD propre à la page, ajouté au JSON-LD du restaurant. */
+  jsonLd?: Record<string, unknown>;
+  noindex?: boolean;
+}
+
+const {
+  titre,
+  description,
+  imagePartage = "salle-assiettes-murales",
+  surHero = false,
+  jsonLd,
+  noindex = false,
+} = Astro.props;
+const infos = await getInfos();
+const horaires = await getHoraires();
+const site = Astro.site ?? new URL(infos.siteUrl);
+const canonique = new URL(Astro.url.pathname.replace(/\/$/, "") || "/", site).href;
+const og = await getImage({
+  src: photo(imagePartage),
+  width: 1200,
+  height: 630,
+  fit: "cover",
+  format: "jpg",
+  quality: 80,
+});
+const ogUrl = new URL(og.src, site).href;
+const restaurant = jsonLdRestaurant(infos, horaires, site, ogUrl);
+---
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script is:inline>
+      document.documentElement.classList.replace("no-js", "js");
+    </script>
+    <title>{titre}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonique} />
+    {(noindex || estApercu) && <meta name="robots" content={estApercu ? "noindex, nofollow" : "noindex"} />}
+    <meta name="theme-color" content="#0d3961" />
+    <link rel="icon" href={lien("/favicon.ico")} sizes="32x32" />
+    <link rel="apple-touch-icon" href={lien("/apple-touch-icon.png")} />
+    <link rel="manifest" href={lien("/manifest.webmanifest")} />
+    <link rel="sitemap" href={lien("/sitemap-index.xml")} />
+    <link rel="preload" href={barlet} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={frauncesNormal} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={instrumentNormal} as="font" type="font/woff2" crossorigin />
+    {/* L'italique sert dès le haut de l'accueil (devise du héros) : découvert tôt, il ne retarde plus le premier affichage. */}
+    <link rel="preload" href={frauncesItalique} as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content={infos.nom} />
+    <meta property="og:title" content={titre} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonique} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd ? [restaurant, jsonLd] : restaurant)} />
+    <ClientRouter fallback="swap" />
+  </head>
+  <body class="min-h-dvh">
+    <a href="#contenu" class="sr-only-focusable fixed top-3 left-3 z-[60] rounded-full bg-marine px-5 py-3 text-lait"
+      >Aller au contenu</a
+    >
+    <Entete
+      surHero={surHero}
+      telephone={infos.telephone}
+      telephoneInternational={infos.telephoneInternational}
+    />
+    <main id="contenu" tabindex="-1" class:list={["outline-none", { "pt-[5.5rem]": !surHero }]} transition:name="contenu">
+      <slot />
+    </main>
+    <PiedDePage infos={infos} horaires={horaires} />
+    <BarreMobile infos={infos} />
+    <script type="application/json" id="donnees-horaires" set:html={JSON.stringify(horairesClient(horaires))} />
+    <script>
+      import "@/scripts/site";
+    </script>
+  </body>
+</html>

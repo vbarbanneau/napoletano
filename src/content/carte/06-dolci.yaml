@@ -1,0 +1,16 @@
+# Source : page MENU de l'ancien site (image « 2.png »).
+titre: Dolci
+ordre: 6
+groupe: cucina
+intro: Tous nos desserts sont faits maison
+plats:
+  - nom: Tiramisu
+    prix: "8"
+  - nom: Brioche perdue Nocciolata
+    prix: "9"
+  - nom: Panna cotta coulis de fruits rouges
+    prix: "7"
+  - nom: Pavlova fruits rouges
+    prix: "9"
+  - nom: Mille feuille pistache
+    prix: "10"

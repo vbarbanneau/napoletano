@@ -1,0 +1,40 @@
+---
+import Photo from "@/components/Photo.astro";
+import Base from "@/layouts/Base.astro";
+import { lien } from "@/lib/liens";
+---
+
+<Base
+  titre="Page introuvable | Napoletano Deauville"
+  description="Cette page n’existe pas ou a changé d’adresse."
+  surHero
+  noindex
+>
+  <section class="fond-sombre relative isolate flex min-h-[100svh] items-end text-lait" aria-labelledby="t-404">
+    <Photo nom="pizzas-trio" sizes="100vw" class="absolute inset-0 -z-10" priorite />
+    <div class="voile absolute inset-0 -z-10" aria-hidden="true"></div>
+    <div class="conteneur pt-32 pb-28 lg:pb-20">
+      <p class="surtitre text-limone">Erreur 404</p>
+      <h1 id="t-404" class="titre-404 mt-4">Page introuvable</h1>
+      <p class="mt-5 max-w-lg text-lg">
+        Cette page n’existe pas ou a changé d’adresse. La table, elle, est toujours dressée.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={lien("/")} class="bouton bouton-plein">Retour à l’accueil</a>
+        <a href={lien("/carte")} class="bouton bouton-contour">Voir la carte</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .voile {
+    background: linear-gradient(180deg, rgb(9 41 70 / 0.55) 0%, rgb(9 41 70 / 0.35) 40%, rgb(9 41 70 / 0.9) 100%);
+  }
+
+  .titre-404 {
+    font-size: var(--text-3xl);
+    font-weight: 300;
+    line-height: 1;
+  }
+</style>

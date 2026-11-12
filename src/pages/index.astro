@@ -1,0 +1,56 @@
+---
+import { getEntry } from "astro:content";
+import Apropos from "@/components/accueil/Apropos.astro";
+import Citation from "@/components/accueil/Citation.astro";
+import ExtraitsCarte from "@/components/accueil/ExtraitsCarte.astro";
+import Hero from "@/components/accueil/Hero.astro";
+import InfosPratiques from "@/components/accueil/Infos.astro";
+import Galerie from "@/components/Galerie.astro";
+import Base from "@/layouts/Base.astro";
+import { getHoraires, getInfos } from "@/lib/donnees";
+import { lien } from "@/lib/liens";
+import type { NomPhoto } from "@/lib/photos";
+
+const infos = await getInfos();
+const horaires = await getHoraires();
+const page = await getEntry("pages", "accueil");
+if (!page) throw new Error("src/content/pages/accueil.md introuvable");
+const { sections } = page.data;
+if (!sections) throw new Error("accueil.md : bloc « sections » manquant");
+
+const SELECTION: NomPhoto[] = [
+  "pizzas-trio",
+  "salle-tableaux",
+  "burrata-tomates-pesto",
+  "pizza-diavola",
+  "table-bresaola-verdura",
+  "jambon-parme-burrata",
+  "mozzarella-fritta",
+  "table-antipasti",
+];
+---
+
+<Base titre={page.data.seoTitre} description={page.data.description} surHero>
+  <Hero infos={infos} />
+  <Apropos surtitre={sections.apropos.surtitre} texte={sections.apropos.texte} />
+  <ExtraitsCarte surtitre={sections.carte.surtitre} texte={sections.carte.texte} />
+  <Citation texte={sections.citation} />
+
+  <section class="py-section" aria-labelledby="galerie-titre">
+    <div class="conteneur mb-10 flex flex-wrap items-end justify-between gap-6 lg:mb-14">
+      <div>
+        <p class="surtitre text-pomodoro">Galerie</p>
+        <h2 id="galerie-titre" class="mt-4 text-3xl text-marine" data-titre-split>En images</h2>
+      </div>
+      <a href={lien("/galerie")} class="bouton bouton-marine">Toutes les photos</a>
+    </div>
+    <Galerie photos={SELECTION} label="Photos du restaurant et des plats" />
+  </section>
+
+  <InfosPratiques
+    infos={infos}
+    horaires={horaires}
+    surtitre={sections.service.surtitre}
+    titre={sections.service.titre}
+  />
+</Base>

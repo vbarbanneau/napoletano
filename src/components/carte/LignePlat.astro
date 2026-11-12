@@ -1,0 +1,109 @@
+---
+import { fr, prixAffiche, prixLu } from "@/lib/prix";
+
+interface Props {
+  nom: string;
+  prix: string | (string | null)[];
+  description?: string;
+  detail?: string;
+  supplement?: string;
+  /** Intitulés des colonnes de prix (ex. « 15 cl », « 75 cl ») quand `prix` est une liste. */
+  colonnes?: string[];
+  sombre?: boolean;
+  niveau?: "h3" | "h4";
+}
+const { nom, prix, description, detail, supplement, colonnes, sombre = false, niveau = "h4" } = Astro.props;
+const Titre = niveau;
+const liste = Array.isArray(prix) ? prix : [prix];
+---
+
+<div class:list={["plat", { "plat-sombre": sombre }]}>
+  <div class="plat-tete">
+    <Titre class="plat-nom">{fr(nom)}</Titre>
+    <span class="plat-points" aria-hidden="true"></span>
+    <p class="plat-prix chiffres">
+      {
+        liste.map((p, i) => (
+          <span class="plat-prix-case">
+            {p ? (
+              <>
+                <span aria-hidden="true">{prixAffiche(p)}</span>
+                <span class="sr-only">
+                  {colonnes?.[i] ? `${colonnes[i]} : ` : ""}
+                  {prixLu(p)}
+                </span>
+              </>
+            ) : (
+              <>
+                <span aria-hidden="true">—</span>
+                <span class="sr-only">{colonnes?.[i] ? `${colonnes[i]} : ` : ""}non servi</span>
+              </>
+            )}
+          </span>
+        ))
+      }
+    </p>
+  </div>
+  {detail && <p class="plat-detail">{fr(detail)}</p>}
+  {description && <p class="plat-desc">{fr(description)}</p>}
+  {supplement && <p class="plat-detail">{fr(supplement)}</p>}
+</div>
+
+<style>
+  .plat {
+    break-inside: avoid;
+  }
+
+  .plat-tete {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+
+  .plat-nom {
+    font-family: var(--font-titre);
+    font-size: var(--text-lg);
+    font-weight: 450;
+    line-height: 1.2;
+    letter-spacing: 0;
+    text-wrap: pretty;
+    min-width: 0;
+  }
+
+  .plat-points {
+    flex: 1 1 1.5rem;
+    min-width: 1.5rem;
+    border-bottom: 1px dotted color-mix(in oklab, currentColor 45%, transparent);
+    translate: 0 -0.3em;
+  }
+
+  .plat-prix {
+    display: flex;
+    gap: 0.25rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--color-pomodoro);
+  }
+
+  .plat-sombre .plat-prix {
+    color: var(--color-limone);
+  }
+
+  .plat-prix-case {
+    min-width: 3.4rem;
+    text-align: right;
+  }
+
+  .plat-desc,
+  .plat-detail {
+    margin-top: 0.3rem;
+    max-width: 38rem;
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    opacity: 0.82;
+  }
+
+  .plat-detail {
+    font-style: italic;
+  }
+</style>

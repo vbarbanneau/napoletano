@@ -1,0 +1,369 @@
+---
+import { Icon } from "astro-icon/components";
+import LignePlat from "@/components/carte/LignePlat.astro";
+import Photo from "@/components/Photo.astro";
+import Base from "@/layouts/Base.astro";
+import { getCarte, getInfos } from "@/lib/donnees";
+import { jsonLdMenu } from "@/lib/jsonld";
+import { lien } from "@/lib/liens";
+import type { NomPhoto } from "@/lib/photos";
+import { fr } from "@/lib/typo-fr.mjs";
+
+const infos = await getInfos();
+const carte = await getCarte();
+const site = Astro.site ?? new URL(Astro.url.origin);
+
+// TODO(contenu): l'ancien site montre deux cartes qui ne concordent pas (page MENU et PDF d'avril 2025) (point 1).
+// La cuisine suit la page MENU, vins et boissons suivent le PDF. Voir docs/TODO-CONTENU.md, point 1.
+const GROUPES = [
+  { id: "cucina", titre: "Cucina", sousTitre: "La cuisine" },
+  { id: "bevande", titre: "Bevande", sousTitre: "Vins et boissons" },
+] as const;
+
+const PHOTOS: Record<string, NomPhoto> = {
+  "01-antipasti": "burrata-tomates-pesto",
+  "02-insalata-di-antipasti": "antipasti-di-verdura",
+  "04-pizza-napoletana": "pizza-diavola",
+  "11-bevande": "table-pizza-spritz",
+};
+
+// TODO(contenu): PDF d'avril 2025, le seul disponible. Le remplacer par la carte actuelle (point 2).
+const PDF = {
+  href: lien("/documents/carte-napoletano-avril-2025.pdf"),
+  libelle: "version d’avril 2025",
+  poids: "394 Ko",
+};
+
+const jsonLd = jsonLdMenu(
+  carte.map((c) => c.data),
+  site,
+);
+---
+
+<Base
+  titre="La carte | Napoletano, restaurant italien à Deauville"
+  description="La carte du Napoletano à Deauville : antipasti, pasta fresca, pizzas napolitaines, secondi piatti, dolci maison, vins italiens et boissons, avec tous les prix."
+  imagePartage="pizzas-vue-dessus"
+  jsonLd={jsonLd}
+>
+  <header class="conteneur pt-14 pb-12 md:pt-20 lg:pb-16">
+    <div class="grille gap-y-8 lg:items-end">
+      <div class="col-span-12 lg:col-span-7">
+        <p class="surtitre text-pomodoro">Le menu</p>
+        <h1 class="carte-titre mt-4" data-titre-split>La carte</h1>
+      </div>
+      <div class="col-span-12 space-y-5 lg:col-span-5">
+        <p class="max-w-md text-marine">
+          {fr("Pizzas napolitaines, pasta fresca, antipasti et dolci maison. Prix en euros.")}
+        </p>
+        <p class="flex flex-wrap gap-3 print:hidden">
+          <a href={PDF.href} class="bouton bouton-marine" download>
+            <Icon name="lucide:file-down" class="size-4" aria-hidden="true" />
+            Carte en PDF
+            <span class="sr-only">({PDF.libelle}, {PDF.poids})</span>
+          </a>
+          <a href={lien("/reservation")} class="bouton bouton-plein">Réserver</a>
+        </p>
+        <p class="text-xs opacity-75 print:hidden">PDF : {PDF.libelle}, {PDF.poids}.</p>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-carte print:hidden" aria-label="Rubriques de la carte" data-carte-nav>
+    <ul class="nav-carte-liste conteneur">
+      {
+        GROUPES.map((g) => (
+          <>
+            <li class="nav-carte-groupe" aria-hidden="true">
+              {g.titre}
+            </li>
+            {carte
+              .filter((c) => c.data.groupe === g.id)
+              .map((c) => (
+                <li>
+                  <a href={`#${c.id}`} class="nav-carte-lien" data-cible={c.id}>
+                    {c.data.titre}
+                  </a>
+                </li>
+              ))}
+          </>
+        ))
+      }
+    </ul>
+  </nav>
+
+  {
+    GROUPES.map((g) => {
+      const rubriques = carte.filter((c) => c.data.groupe === g.id);
+      const sombre = g.id === "bevande";
+      return (
+        <section class:list={["groupe", { "fond-sombre bg-nuit text-lait": sombre }]} aria-labelledby={`groupe-${g.id}`}>
+          <div class="conteneur pt-section">
+            <h2 id={`groupe-${g.id}`} class="groupe-titre">
+              <span class:list={["surtitre block", sombre ? "text-limone" : "text-pomodoro"]}>{g.sousTitre}</span>
+              <span class="groupe-nom mt-3 block">{g.titre}</span>
+            </h2>
+          </div>
+
+          {rubriques.map((c) => {
+            const d = c.data;
+            const photoRubrique = PHOTOS[c.id];
+            return (
+              <section id={c.id} class="rubrique conteneur" aria-labelledby={`titre-${c.id}`}>
+                <div class="grille gap-y-8">
+                  <div class="col-span-12 lg:col-span-4">
+                    <div class="rubrique-tete">
+                      <h3 id={`titre-${c.id}`} class="rubrique-titre">
+                        {d.titre}
+                      </h3>
+                      {d.intro && <p class="mt-3 max-w-sm text-sm opacity-85">{fr(d.intro)}</p>}
+                      {photoRubrique && (
+                        <Photo
+                          nom={photoRubrique}
+                          sizes="(min-width: 64rem) 28vw, 1px"
+                          largeurs={[480, 720, 960]}
+                          class="relative mt-8 hidden aspect-[4/5] lg:block print:hidden"
+                          revele
+                        />
+                      )}
+                    </div>
+                  </div>
+
+                  <div class="col-span-12 lg:col-span-7 lg:col-start-6">
+                    {d.colonnes && (
+                      <p class="colonnes chiffres" aria-hidden="true">
+                        {d.colonnes.map((col) => (
+                          <span>{col}</span>
+                        ))}
+                      </p>
+                    )}
+                    {d.plats && (
+                      <ul class="space-y-7">
+                        {d.plats.map((p) => (
+                          <li>
+                            <LignePlat {...p} colonnes={d.colonnes} sombre={sombre} niveau="h4" />
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {d.sousSections?.map((s) => (
+                      <div class="sous-section">
+                        <h4 class:list={["sous-titre", sombre ? "text-limone" : "text-pomodoro"]}>{s.titre}</h4>
+                        <ul class="mt-5 space-y-5">
+                          {s.plats.map((p) => (
+                            <li>
+                              <LignePlat {...p} colonnes={d.colonnes} sombre={sombre} niveau="h4" />
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </section>
+            );
+          })}
+          <div class="pb-section" />
+        </section>
+      );
+    })
+  }
+
+  <aside class="conteneur py-14 text-sm" aria-label="Informations">
+    <div class="grille gap-y-4">
+      <p class="col-span-12 max-w-2xl lg:col-span-7 lg:col-start-6">
+        {/* TODO(contenu): aucune information sur les allergènes sur l'ancien site (point 9). */}
+        {fr("Une question sur un plat ou un allergène : demandez à l’équipe en salle ou appelez-nous au ")}
+        <a href={`tel:${infos.telephoneInternational}`} class="lien-souligne chiffres whitespace-nowrap">
+          {infos.telephone}
+        </a>.
+      </p>
+    </div>
+  </aside>
+</Base>
+
+<style>
+  .carte-titre {
+    font-size: var(--text-display);
+    font-weight: 300;
+    line-height: 0.9;
+    color: var(--color-marine);
+  }
+
+  /* Navigation des rubriques : collée sous l'en-tête compact (4 rem). */
+  .nav-carte {
+    position: sticky;
+    top: 4rem;
+    z-index: 30;
+    background: color-mix(in oklab, var(--color-lait) 92%, transparent);
+    backdrop-filter: blur(10px);
+    border-block: 1px solid color-mix(in oklab, var(--color-marine) 15%, transparent);
+  }
+
+  :global(.no-js) .nav-carte {
+    top: 0;
+  }
+
+  .nav-carte-liste {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-padding-inline: var(--spacing-marge);
+  }
+
+  .nav-carte-liste::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-carte-groupe {
+    flex: none;
+    padding: 0 0.5rem 0 1rem;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-pomodoro);
+  }
+
+  .nav-carte-groupe:first-child {
+    padding-left: 0;
+  }
+
+  .nav-carte-lien {
+    display: block;
+    flex: none;
+    padding: 1rem 0.75rem;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--color-marine);
+    border-bottom: 2px solid transparent;
+    transition:
+      border-color 0.3s,
+      color 0.3s;
+  }
+
+  .nav-carte-lien:hover,
+  .nav-carte-lien[aria-current="true"] {
+    border-bottom-color: var(--color-pomodoro);
+  }
+
+  .groupe-nom {
+    font-size: var(--text-3xl);
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1;
+  }
+
+  .rubrique {
+    padding-top: clamp(3.5rem, 6vw, 6rem);
+    scroll-margin-top: 7.5rem;
+  }
+
+  .rubrique-tete {
+    border-top: 1px solid color-mix(in oklab, currentColor 25%, transparent);
+    padding-top: 1.25rem;
+  }
+
+  @media (min-width: 64rem) {
+    .rubrique-tete {
+      position: sticky;
+      top: 9rem;
+    }
+  }
+
+  .rubrique-titre {
+    font-size: var(--text-2xl);
+    line-height: 1.05;
+  }
+
+  .colonnes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.25rem;
+    margin-bottom: 1rem;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+
+  .colonnes span {
+    min-width: 3.4rem;
+    text-align: right;
+  }
+
+  .sous-section + .sous-section {
+    margin-top: 3rem;
+  }
+
+  .sous-titre {
+    font-family: var(--font-texte);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid color-mix(in oklab, currentColor 30%, transparent);
+  }
+
+  /* Impression : la carte seule, en noir sur blanc, sur deux colonnes. */
+  @media print {
+    :global(header[data-entete]),
+    :global(footer),
+    :global(.barre-mobile),
+    :global(.sr-only-focusable) {
+      display: none !important;
+    }
+
+    :global(main) {
+      padding-top: 0 !important;
+    }
+
+    :global(body) {
+      background: #fff;
+      color: #000;
+      font-size: 10pt;
+    }
+
+    .groupe {
+      background: none !important;
+      color: #000 !important;
+    }
+
+    .groupe :global(.plat-prix),
+    .sous-titre,
+    .groupe .surtitre {
+      color: #000 !important;
+    }
+
+    .carte-titre {
+      font-size: 32pt;
+    }
+
+    .groupe-nom {
+      font-size: 22pt;
+    }
+
+    .pt-section,
+    .pb-section {
+      padding: 0;
+    }
+
+    .rubrique {
+      padding-top: 1.2rem;
+      break-inside: avoid-page;
+    }
+
+    .rubrique-tete {
+      position: static;
+    }
+
+    .rubrique-titre {
+      font-size: 16pt;
+    }
+  }
+</style>

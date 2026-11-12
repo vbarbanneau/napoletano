@@ -1,0 +1,65 @@
+---
+import Photo from "@/components/Photo.astro";
+import { lien } from "@/lib/liens";
+import { fr } from "@/lib/typo-fr.mjs";
+
+interface Props {
+  surtitre: string;
+  texte: string;
+}
+const { surtitre, texte } = Astro.props;
+---
+
+<section class="conteneur py-section" aria-labelledby="apropos-titre">
+  <div class="grille gap-y-12 lg:items-center">
+    <div class="col-span-12 lg:col-span-5 lg:col-start-1">
+      <h2 id="apropos-titre" class="surtitre text-pomodoro">{surtitre}</h2>
+      <p class="apropos-texte mt-6" data-titre-split>{fr(texte)}</p>
+      <a href={lien("/a-propos")} class="bouton bouton-marine mt-10">Découvrir le restaurant</a>
+    </div>
+
+    <div class="relative col-span-12 lg:col-span-6 lg:col-start-7">
+      <Photo
+        nom="salle-mur-assiettes"
+        sizes="(min-width: 64rem) 46vw, 100vw"
+        class="relative aspect-[4/5] md:aspect-[5/4] lg:aspect-[4/5]"
+        revele
+      />
+      <Photo
+        nom="table-pizza-spritz"
+        sizes="(min-width: 64rem) 18vw, 40vw"
+        largeurs={[320, 480, 640, 960]}
+        class="apropos-vignette relative aspect-[3/4] w-[42%] sm:w-[34%]"
+        revele
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .apropos-texte {
+    font-family: var(--font-titre);
+    font-size: var(--text-2xl);
+    font-weight: 350;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    color: var(--color-marine);
+  }
+
+  :global(.apropos-vignette) {
+    margin-top: calc(-1 * clamp(5rem, 14vw, 12rem));
+    margin-left: auto;
+    margin-right: clamp(-2.5rem, -3vw, -1rem);
+    border: clamp(6px, 1vw, 12px) solid var(--color-lait);
+  }
+
+  @media (min-width: 64rem) {
+    :global(.apropos-vignette) {
+      position: absolute !important;
+      left: clamp(-6rem, -8vw, -3rem);
+      bottom: -3rem;
+      margin: 0;
+    }
+  }
+</style>

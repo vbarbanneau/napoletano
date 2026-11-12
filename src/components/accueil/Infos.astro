@@ -1,0 +1,94 @@
+---
+import { Icon } from "astro-icon/components";
+import Photo from "@/components/Photo.astro";
+import StatutOuverture from "@/components/StatutOuverture.astro";
+import type { Horaires, Infos } from "@/lib/donnees";
+import { heureFr, resumeJours } from "@/lib/horaires";
+import { lien, lienItineraire } from "@/lib/liens";
+import { fr } from "@/lib/typo-fr.mjs";
+
+interface Props {
+  infos: Infos;
+  horaires: Horaires;
+  surtitre: string;
+  titre: string;
+}
+const { infos, horaires, surtitre, titre } = Astro.props;
+---
+
+<section class="bg-marbre py-section" aria-labelledby="infos-titre">
+  <div class="conteneur grille gap-y-14">
+    <div class="col-span-12 md:col-span-6 lg:col-span-5">
+      <p class="surtitre text-pomodoro">{surtitre}</p>
+      <h2 id="infos-titre" class="infos-titre mt-4" data-titre-split>{titre}</h2>
+      <StatutOuverture class="mt-8 text-marine" />
+
+      <dl class="mt-8 divide-y divide-marine/20 border-y border-marine/20">
+        {
+          horaires.services.map((s) => (
+            <div class="flex items-baseline justify-between gap-6 py-4">
+              <dt class="font-medium">{s.nom}</dt>
+              <dd class="chiffres font-titre text-lg text-marine">
+                {heureFr(s.debut)} – {heureFr(s.fin)}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="mt-4 font-medium text-marine">{resumeJours(horaires)}</p>
+      <p class="mt-2 max-w-md text-sm opacity-80">{fr(horaires.resume)}</p>
+      <a href={lien("/reservation")} class="bouton bouton-plein mt-10">Réserver une table</a>
+    </div>
+
+    <div class="col-span-12 md:col-span-6 lg:col-span-6 lg:col-start-7">
+      <Photo
+        nom="equipe-devanture"
+        sizes="(min-width: 64rem) 46vw, (min-width: 48rem) 48vw, 100vw"
+        class="relative aspect-[4/3]"
+        revele
+      />
+      {/* TODO(contenu): moyens de paiement acceptés, à ajouter ici et dans les données Google (point 15). */}
+      <h3 class="surtitre mt-8 text-pomodoro">Accès</h3>
+      <address class="adresse mt-3 not-italic">
+        {infos.adresse.rue}<br />
+        {`${infos.adresse.codePostal} ${infos.adresse.ville}`}
+      </address>
+      <ul class="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium text-marine">
+        <li>
+          <a href={lienItineraire(infos)} class="inline-flex items-center gap-2" rel="noopener" target="_blank">
+            <Icon name="lucide:navigation" class="size-4" aria-hidden="true" />
+            <span class="lien-souligne">Itinéraire</span>
+            <span class="sr-only">(Google Maps, nouvel onglet)</span>
+          </a>
+        </li>
+        <li>
+          <a href={`tel:${infos.telephoneInternational}`} class="inline-flex items-center gap-2">
+            <Icon name="lucide:phone" class="size-4" aria-hidden="true" />
+            <span class="lien-souligne chiffres">{infos.telephone}</span>
+          </a>
+        </li>
+        <li>
+          <a href={lien("/contact")} class="inline-flex items-center gap-2">
+            <Icon name="lucide:map-pin" class="size-4" aria-hidden="true" />
+            <span class="lien-souligne">Plan et contact</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .infos-titre {
+    font-size: var(--text-3xl);
+    line-height: 1;
+    color: var(--color-marine);
+  }
+
+  .adresse {
+    font-family: var(--font-titre);
+    font-size: var(--text-xl);
+    line-height: 1.2;
+    color: var(--color-marine);
+  }
+</style>

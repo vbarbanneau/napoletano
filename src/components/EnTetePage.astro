@@ -1,0 +1,44 @@
+---
+// Titre de page commun aux pages intérieures : surtitre, grand titre, chapeau optionnel (slot).
+interface Props {
+  surtitre: string;
+  titre: string;
+}
+const { surtitre, titre } = Astro.props;
+// Les mots composés (« Saint-Sylvestre ») ne sont jamais coupés au trait d'union.
+const mots = titre.split(" ");
+---
+
+<header class="conteneur pt-14 pb-12 md:pt-20 lg:pb-16">
+  <div class="grille gap-y-8 lg:items-end">
+    <div class="col-span-12 lg:col-span-7">
+      <p class="surtitre text-pomodoro">{surtitre}</p>
+      <h1 class="page-titre mt-4" data-titre-split>
+        {mots.map((m, i) => (
+          <>
+            {i > 0 && " "}
+            {m.includes("-") ? <span class="whitespace-nowrap">{m}</span> : m}
+          </>
+        ))}
+      </h1>
+    </div>
+    {
+      Astro.slots.has("default") && (
+        <div class="col-span-12 space-y-5 text-marine lg:col-span-5">
+          <slot />
+        </div>
+      )
+    }
+  </div>
+</header>
+
+<style>
+  .page-titre {
+    /* Plafonné pour qu'un mot de 15 lettres (« Saint-Sylvestre ») tienne sur 360 px. */
+    font-size: min(var(--text-display), calc((100vw - 2 * var(--spacing-marge)) / 6.6));
+    font-weight: 300;
+    line-height: 0.92;
+    color: var(--color-marine);
+    text-wrap: balance;
+  }
+</style>

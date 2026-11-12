@@ -1,0 +1,36 @@
+# Source : page MENU de l'ancien site (image « 1.png »). Prix en euros.
+# Pour modifier un prix : changez la valeur entre guillemets, enregistrez, c'est tout.
+titre: Antipasti
+ordre: 1
+groupe: cucina
+plats:
+  - nom: Focaccina
+    prix: "6"
+    description: Notre pâte à pizza avec, parmesan, huile d’olive et thym pour accompagner nos bons produits
+  - nom: Stracciatella
+    prix: "11"
+    description: Cœur crémeux de burrata, huile d’olive, basilic
+  - nom: Burrata tomates pesto
+    prix: "13"
+    description: Burrata 200 gr, tomates cerises, pesto
+  - nom: Mozzarella fritta
+    prix: "11"
+    description: Délicieux beignets de mozzarella maison, sauce tomate San Marzano, parmesan DOP
+  - nom: Jambon de Parme DOP 16 mois
+    prix: "12"
+    description: Assiette de jambon de parme, poivre et huile d’olive
+  - nom: Aubergine et stracciatella
+    prix: "9"
+    description: Aubergine rôtie, stracciatella, huile d’olive et basilic
+  - nom: Mortadella al pistacchio
+    prix: "9"
+    description: Assiette de mortadelle IGP à la pistache
+  - nom: Bresaola roquette
+    prix: "12"
+    description: Carpaccio de Bresaola, roquette, parmesan et huile d’olive
+  - nom: Vitello tonnato
+    prix: "13"
+    description: Carpaccio de rôti de veau, mayonnaise au thon, câpres et anchois
+  - nom: Antipasti di verdura
+    prix: "9"
+    description: Poivrons et aubergines grillés, artichauts à la romaine, roquette et huile d’olive

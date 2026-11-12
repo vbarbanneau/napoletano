@@ -1,0 +1,428 @@
+{
+  "base": "https://www.napoletanodeauville.com",
+  "crawledAt": "2026-11-11T14:18:50.307Z",
+  "pages": [
+    {
+      "url": "https://www.napoletanodeauville.com",
+      "slug": "accueil",
+      "title": "ACCUEIL | NAPOLETANO | RESTAURANT ITALIEN DEAUVILLE",
+      "description": "Chez NAPOLETANO, restaurant italien à deauville, chaque bouchée est une escapade gourmande en Italie. ",
+      "ogImage": "",
+      "images": [
+        "https://static.wixstatic.com/media/822ab5_90ca9c863ddc4f4180933e1821f30b93~mv2.png",
+        "https://static.wixstatic.com/media/822ab5_42b4be9863eb47f7b2fd37ed7f4e417b~mv2.jpg",
+        "https://static.wixstatic.com/media/822ab5_8dde4bf061cc4f5e8b1dc20897875ead~mv2.jpg",
+        "https://static.wixstatic.com/media/822ab5_c099fadb75d84740841a253fdb1861d8~mv2.jpg",
+        "https://static.wixstatic.com/media/822ab5_25d82f9afc824318bbd513840dc2f9c4~mv2.jpg",
+        "https://static.wixstatic.com/media/822ab5_34dfeeec2fce4b248ccb93a51497793e~mv2.jpg",
+        "https://static.wixstatic.com/media/822ab5_aee1379f4c634ae68c57e939f195279b~mv2.jpg",
+        "https://static.wixstatic.com/media/822ab5_128efe057977401db2d57e556441f706~mv2.jpg",
+        "https://static.wixstatic.com/media/822ab5_7b06225a1d8146d3aa6ef82d4dc061be~mv2.jpg",
+        "https://static.wixstatic.com/media/822ab5_f15c6a643e7b408ba10ed8956d270c55~mv2.jpg",
+        "https://static.wixstatic.com/media/822ab5_a5e2033acb424577b9460567d3da1098~mv2.jpg",
+        "https://static.wixstatic.com/media/822ab5_97f94e14270549de939553a218482795~mv2.jpg",
+        "https://static.wixstatic.com/media/822ab5_d34535e8437b441b9c18fb4b3fc0a600~mv2.jpg",
+        "https://static.wixstatic.com/media/822ab5_ac9b398ecedf49629369bceb45e5059a~mv2.jpg",
+        "https://static.wixstatic.com/media/822ab5_c27644fb41784170926cdcb32c134164~mv2.jpg",
+        "https://static.wixstatic.com/media/822ab5_0201cefc9afb4b619307093d344fc959~mv2.jpg",
+        "https://static.wixstatic.com/media/822ab5_2977669f1ba14214a7d9ca7f9eebbced~mv2.jpg",
+        "https://static.wixstatic.com/media/822ab5_cbe30e0cd67e44f78272742d492b5b4b~mv2.jpg",
+        "https://static.wixstatic.com/media/822ab5_756ae53dad3948758351e550044adc15~mv2.jpg"
+      ],
+      "tabsOpened": 0
+    },
+    {
+      "url": "https://www.napoletanodeauville.com/about",
+      "slug": "about",
+      "title": "A PROPOS | NAPOLETANO",
+      "description": "Chez NAPOLETANO, chaque bouchée est une escapade gourmande en Italie. ",
+      "ogImage": "",
+      "images": [
+        "https://static.wixstatic.com/media/822ab5_90ca9c863ddc4f4180933e1821f30b93~mv2.png",
+        "https://static.wixstatic.com/media/822ab5_f15c6a643e7b408ba10ed8956d270c55~mv2.jpg",
+        "https://static.wixstatic.com/media/822ab5_a5e2033acb424577b9460567d3da1098~mv2.jpg"
+      ],
+      "tabsOpened": 0
+    },
+    {
+      "url": "https://www.napoletanodeauville.com/contact",
+      "slug": "contact",
+      "title": "CONTACT | NAPOLETANO",
+      "description": "Chez NAPOLETANO, chaque bouchée est une escapade gourmande en Italie. ",
+      "ogImage": "",
+      "images": [
+        "https://static.wixstatic.com/media/822ab5_90ca9c863ddc4f4180933e1821f30b93~mv2.png"
+      ],
+      "tabsOpened": 0
+    },
+    {
+      "url": "https://www.napoletanodeauville.com/blank-1",
+      "slug": "blank-1",
+      "title": "RESERVATION | NAPOLETANO",
+      "description": "",
+      "ogImage": "",
+      "images": [
+        "https://static.wixstatic.com/media/822ab5_90ca9c863ddc4f4180933e1821f30b93~mv2.png"
+      ],
+      "tabsOpened": 0
+    },
+    {
+      "url": "https://www.napoletanodeauville.com/accessibility-statement",
+      "slug": "accessibility-statement",
+      "title": "Mentions légales | NAPOLETANO",
+      "description": "Chez NAPOLETANO, chaque bouchée est une escapade gourmande en Italie. ",
+      "ogImage": "",
+      "images": [
+        "https://static.wixstatic.com/media/822ab5_90ca9c863ddc4f4180933e1821f30b93~mv2.png"
+      ],
+      "tabsOpened": 0
+    },
+    {
+      "url": "https://www.napoletanodeauville.com/blank",
+      "slug": "blank",
+      "title": "MENU | NAPOLETANO",
+      "description": "Chez NAPOLETANO, chaque bouchée est une escapade gourmande en Italie. ",
+      "ogImage": "",
+      "images": [
+        "https://static.wixstatic.com/media/822ab5_90ca9c863ddc4f4180933e1821f30b93~mv2.png",
+        "https://static.wixstatic.com/media/822ab5_7834aa7f968b4d1686fee775d30972c1~mv2.png",
+        "https://static.wixstatic.com/media/822ab5_52c7683f96b541c3b0e5cb77690f2e58~mv2.png"
+      ],
+      "tabsOpened": 0
+    },
+    {
+      "url": "https://www.napoletanodeauville.com/privacy-policy",
+      "slug": "privacy-policy",
+      "title": "Politique de confidentialité | NAPOLETANO",
+      "description": "Chez NAPOLETANO, chaque bouchée est une escapade gourmande en Italie. ",
+      "ogImage": "",
+      "images": [
+        "https://static.wixstatic.com/media/822ab5_90ca9c863ddc4f4180933e1821f30b93~mv2.png"
+      ],
+      "tabsOpened": 0
+    },
+    {
+      "url": "https://www.napoletanodeauville.com/blank-2",
+      "slug": "blank-2",
+      "title": "NOUVEL AN | NAPOLETANO",
+      "description": "",
+      "ogImage": "",
+      "images": [
+        "https://static.wixstatic.com/media/822ab5_90ca9c863ddc4f4180933e1821f30b93~mv2.png",
+        "https://static.wixstatic.com/media/822ab5_f873470af255457f8ec8de4c67adbaa7~mv2.png"
+      ],
+      "tabsOpened": 0
+    }
+  ],
+  "images": {
+    "https://static.wixstatic.com/media/822ab5_90ca9c863ddc4f4180933e1821f30b93~mv2.png": {
+      "pages": [
+        "accueil",
+        "about",
+        "contact",
+        "blank-1",
+        "accessibility-statement",
+        "blank",
+        "privacy-policy",
+        "blank-2"
+      ],
+      "alt": "IMG_1832_edited.png",
+      "file": "7d12195a-822ab5_90ca9c863ddc4f4180933e1821f30b93_mv2.png",
+      "bytes": 54785
+    },
+    "https://static.wixstatic.com/media/822ab5_42b4be9863eb47f7b2fd37ed7f4e417b~mv2.jpg": {
+      "pages": [
+        "accueil"
+      ],
+      "alt": "IMG_1785.JPG",
+      "file": "5d5a0666-822ab5_42b4be9863eb47f7b2fd37ed7f4e417b_mv2.jpg",
+      "bytes": 8581103
+    },
+    "https://static.wixstatic.com/media/822ab5_8dde4bf061cc4f5e8b1dc20897875ead~mv2.jpg": {
+      "pages": [
+        "accueil"
+      ],
+      "alt": "Restaurant italien Deauville",
+      "file": "c805e6f7-822ab5_8dde4bf061cc4f5e8b1dc20897875ead_mv2.jpg",
+      "bytes": 2966642
+    },
+    "https://static.wixstatic.com/media/822ab5_c099fadb75d84740841a253fdb1861d8~mv2.jpg": {
+      "pages": [
+        "accueil"
+      ],
+      "alt": "Tezza-0566.JPG",
+      "file": "8d72f885-822ab5_c099fadb75d84740841a253fdb1861d8_mv2.jpg",
+      "bytes": 16734181
+    },
+    "https://static.wixstatic.com/media/822ab5_25d82f9afc824318bbd513840dc2f9c4~mv2.jpg": {
+      "pages": [
+        "accueil"
+      ],
+      "alt": "Tezza-6383.JPG",
+      "file": "e9116f67-822ab5_25d82f9afc824318bbd513840dc2f9c4_mv2.jpg",
+      "bytes": 17125152
+    },
+    "https://static.wixstatic.com/media/822ab5_34dfeeec2fce4b248ccb93a51497793e~mv2.jpg": {
+      "pages": [
+        "accueil"
+      ],
+      "alt": "NAPOLETANO \npizzeria deauville",
+      "file": "294cbb0c-822ab5_34dfeeec2fce4b248ccb93a51497793e_mv2.jpg",
+      "bytes": 2485493
+    },
+    "https://static.wixstatic.com/media/822ab5_aee1379f4c634ae68c57e939f195279b~mv2.jpg": {
+      "pages": [
+        "accueil"
+      ],
+      "alt": "Restaurant italien Deauville",
+      "file": "a69eb19c-822ab5_aee1379f4c634ae68c57e939f195279b_mv2.jpg",
+      "bytes": 4338122
+    },
+    "https://static.wixstatic.com/media/822ab5_128efe057977401db2d57e556441f706~mv2.jpg": {
+      "pages": [
+        "accueil"
+      ],
+      "alt": "Tezza-5967 2.JPG",
+      "file": "8dd481b5-822ab5_128efe057977401db2d57e556441f706_mv2.jpg",
+      "bytes": 2673203
+    },
+    "https://static.wixstatic.com/media/822ab5_7b06225a1d8146d3aa6ef82d4dc061be~mv2.jpg": {
+      "pages": [
+        "accueil"
+      ],
+      "alt": "Tezza-3632.JPG",
+      "file": "243ac772-822ab5_7b06225a1d8146d3aa6ef82d4dc061be_mv2.jpg",
+      "bytes": 3211201
+    },
+    "https://static.wixstatic.com/media/822ab5_f15c6a643e7b408ba10ed8956d270c55~mv2.jpg": {
+      "pages": [
+        "accueil",
+        "about"
+      ],
+      "alt": "Tezza-2488.jpg",
+      "file": "b2529e23-822ab5_f15c6a643e7b408ba10ed8956d270c55_mv2.jpg",
+      "bytes": 3725041
+    },
+    "https://static.wixstatic.com/media/822ab5_a5e2033acb424577b9460567d3da1098~mv2.jpg": {
+      "pages": [
+        "accueil",
+        "about"
+      ],
+      "alt": "Tezza-4643.jpg",
+      "file": "9a25e5eb-822ab5_a5e2033acb424577b9460567d3da1098_mv2.jpg",
+      "bytes": 3538467
+    },
+    "https://static.wixstatic.com/media/822ab5_97f94e14270549de939553a218482795~mv2.jpg": {
+      "pages": [
+        "accueil"
+      ],
+      "alt": "NAPOLETANO \npizzeria deauville",
+      "file": "66a842dc-822ab5_97f94e14270549de939553a218482795_mv2.jpg",
+      "bytes": 3099420
+    },
+    "https://static.wixstatic.com/media/822ab5_d34535e8437b441b9c18fb4b3fc0a600~mv2.jpg": {
+      "pages": [
+        "accueil"
+      ],
+      "alt": "NAPOLETANO \npizzeria deauville",
+      "file": "c1f4619e-822ab5_d34535e8437b441b9c18fb4b3fc0a600_mv2.jpg",
+      "bytes": 3451878
+    },
+    "https://static.wixstatic.com/media/822ab5_ac9b398ecedf49629369bceb45e5059a~mv2.jpg": {
+      "pages": [
+        "accueil"
+      ],
+      "alt": "Restaurant italien Deauville",
+      "file": "9910aacd-822ab5_ac9b398ecedf49629369bceb45e5059a_mv2.jpg",
+      "bytes": 10928691
+    },
+    "https://static.wixstatic.com/media/822ab5_c27644fb41784170926cdcb32c134164~mv2.jpg": {
+      "pages": [
+        "accueil"
+      ],
+      "alt": "NAPOLETANO \npizzeria deauville",
+      "file": "95781242-822ab5_c27644fb41784170926cdcb32c134164_mv2.jpg",
+      "bytes": 3401508
+    },
+    "https://static.wixstatic.com/media/822ab5_0201cefc9afb4b619307093d344fc959~mv2.jpg": {
+      "pages": [
+        "accueil"
+      ],
+      "alt": "Restaurant italien Deauville",
+      "file": "26fa8055-822ab5_0201cefc9afb4b619307093d344fc959_mv2.jpg",
+      "bytes": 11183911
+    },
+    "https://static.wixstatic.com/media/822ab5_2977669f1ba14214a7d9ca7f9eebbced~mv2.jpg": {
+      "pages": [
+        "accueil"
+      ],
+      "alt": "NAPOLETANO \npizzeria deauville",
+      "file": "11e4def5-822ab5_2977669f1ba14214a7d9ca7f9eebbced_mv2.jpg",
+      "bytes": 3038353
+    },
+    "https://static.wixstatic.com/media/822ab5_cbe30e0cd67e44f78272742d492b5b4b~mv2.jpg": {
+      "pages": [
+        "accueil"
+      ],
+      "alt": "Restaurant italien Deauville",
+      "file": "8c3e8faf-822ab5_cbe30e0cd67e44f78272742d492b5b4b_mv2.jpg",
+      "bytes": 10577222
+    },
+    "https://static.wixstatic.com/media/822ab5_756ae53dad3948758351e550044adc15~mv2.jpg": {
+      "pages": [
+        "accueil"
+      ],
+      "file": "0f95638b-822ab5_756ae53dad3948758351e550044adc15_mv2.jpg",
+      "bytes": 3846910
+    },
+    "https://static.wixstatic.com/media/822ab5_7834aa7f968b4d1686fee775d30972c1~mv2.png": {
+      "pages": [
+        "blank"
+      ],
+      "alt": "1.png",
+      "file": "e8d4f606-822ab5_7834aa7f968b4d1686fee775d30972c1_mv2.png",
+      "bytes": 251248
+    },
+    "https://static.wixstatic.com/media/822ab5_52c7683f96b541c3b0e5cb77690f2e58~mv2.png": {
+      "pages": [
+        "blank"
+      ],
+      "alt": "2.png",
+      "file": "9a274782-822ab5_52c7683f96b541c3b0e5cb77690f2e58_mv2.png",
+      "bytes": 372271
+    },
+    "https://static.wixstatic.com/media/822ab5_f873470af255457f8ec8de4c67adbaa7~mv2.png": {
+      "pages": [
+        "blank-2"
+      ],
+      "alt": "NOUVEL AN NAPO.png",
+      "file": "930f2ba1-822ab5_f873470af255457f8ec8de4c67adbaa7_mv2.png",
+      "bytes": 881745
+    }
+  },
+  "pdfs": {
+    "https://www.napoletanodeauville.com/_files/ugd/822ab5_581fe89614104ed89e14623c712d790f.pdf": {
+      "text": "pdf (html)",
+      "file": "cd0181d0.pdf"
+    }
+  },
+  "external": {
+    "http://studiohbe.com/": {
+      "text": "HBSTUDIO",
+      "pages": [
+        "accueil",
+        "about",
+        "contact",
+        "blank-1",
+        "accessibility-statement",
+        "blank",
+        "privacy-policy",
+        "blank-2"
+      ]
+    }
+  },
+  "iframes": [
+    {
+      "src": "https://static.parastorage.com/services/editor-elements-library/dist/thunderbolt/media/googleMap.f3347ff6.html?defaultLocation=0&showZoom=true&language=fr&region=FR&id=dataItem-lvyvkihx&googleMapsScriptPath=%2Fservices%2Feditor-elements-library%2Fdist%2Fthunderbolt%2Fmedia%2Fgoogle-map.min.9a2bea98.js&origin=https%3A%2F%2Fwww.napoletanodeauville.com&hasFocus=true",
+      "title": "Google Maps",
+      "page": "contact"
+    },
+    {
+      "src": "https://www-napoletanodeauville-com.filesusr.com/html/822ab5_edf73dbff7351b6016f3529ac27a86fe.html",
+      "title": "Embedded Content",
+      "page": "blank-1"
+    }
+  ],
+  "identity": {
+    "h1": {
+      "font": "wfont_ab220e_ec7febf8ed56487d9ba07fa096326478, wf_ec7febf8ed56487d9ba07fa09, orig_barlet",
+      "size": "153px",
+      "weight": "700",
+      "color": "rgb(255, 255, 255)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    "h2": {
+      "font": "wfont_ab220e_ec7febf8ed56487d9ba07fa096326478, wf_ec7febf8ed56487d9ba07fa09, orig_barlet",
+      "size": "93.3751px",
+      "weight": "400",
+      "color": "rgb(255, 255, 255)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    "p": {
+      "font": "wfont_ab220e_ec7febf8ed56487d9ba07fa096326478, wf_ec7febf8ed56487d9ba07fa09, orig_barlet",
+      "size": "22.5px",
+      "weight": "400",
+      "color": "rgb(255, 255, 255)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    "body": {
+      "font": "Arial, Helvetica, sans-serif",
+      "size": "10px",
+      "weight": "400",
+      "color": "rgb(0, 0, 0)",
+      "bg": "rgba(0, 0, 0, 0)"
+    },
+    "topColors": [
+      [
+        "rgb(0, 0, 0)",
+        571
+      ],
+      [
+        "rgb(255, 255, 255)",
+        171
+      ],
+      [
+        "rgb(13, 57, 97)",
+        84
+      ],
+      [
+        "rgba(255, 255, 255, 0)",
+        32
+      ],
+      [
+        "rgb(9, 41, 70)",
+        21
+      ],
+      [
+        "rgb(0, 0, 238)",
+        11
+      ],
+      [
+        "rgb(51, 82, 45)",
+        10
+      ],
+      [
+        "rgb(10, 32, 6)",
+        8
+      ],
+      [
+        "rgba(117, 117, 117, 0)",
+        4
+      ],
+      [
+        "rgba(253, 252, 250, 0)",
+        3
+      ],
+      [
+        "rgb(253, 252, 250)",
+        3
+      ],
+      [
+        "rgb(17, 109, 255)",
+        1
+      ],
+      [
+        "rgba(48, 77, 42, 0)",
+        1
+      ],
+      [
+        "rgba(255, 163, 174, 0.02)",
+        1
+      ],
+      [
+        "rgb(215, 208, 140)",
+        1
+      ]
+    ]
+  }
+}

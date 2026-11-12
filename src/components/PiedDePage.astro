@@ -1,0 +1,96 @@
+---
+import { Icon } from "astro-icon/components";
+import type { Horaires, Infos } from "@/lib/donnees";
+import { heureFr, resumeJours } from "@/lib/horaires";
+import { lien, lienItineraire } from "@/lib/liens";
+import Monogramme from "./Monogramme.astro";
+
+interface Props {
+  infos: Infos;
+  horaires: Horaires;
+}
+const { infos, horaires } = Astro.props;
+const annee = new Date().getFullYear();
+---
+
+<footer class="pied fond-sombre bg-nuit text-lait">
+  <div class="conteneur pt-20 pb-32 md:pt-28 lg:pb-12">
+    <div class="grille gap-y-14">
+      <div class="col-span-12 md:col-span-5 lg:col-span-4">
+        <Monogramme class="h-16 text-lait" />
+        <p class="logotype-barlet mt-6 text-3xl leading-none">{infos.nom}</p>
+        <p class="surtitre mt-4 text-limone">{infos.devise}</p>
+      </div>
+
+      <div class="col-span-12 sm:col-span-6 md:col-span-3 lg:col-start-6">
+        <h2 class="surtitre text-lait/70">Adresse</h2>
+        <address class="mt-4 not-italic leading-relaxed">
+          {infos.adresse.rue}<br />
+          {`${infos.adresse.codePostal} ${infos.adresse.ville}`}
+        </address>
+        <a href={lienItineraire(infos)} class="lien-souligne mt-3 inline-flex items-center gap-1 text-sm" rel="noopener"
+          >Itinéraire <Icon name="lucide:arrow-up-right" class="size-4" aria-hidden="true" /></a
+        >
+        <p class="mt-6">
+          <a href={`tel:${infos.telephoneInternational}`} class="lien-souligne chiffres">{infos.telephone}</a>
+        </p>
+      </div>
+
+      <div class="col-span-12 sm:col-span-6 md:col-span-4 lg:col-span-3">
+        <h2 class="surtitre text-lait/70">Horaires</h2>
+        <p class="mt-4">{resumeJours(horaires)}</p>
+        <ul class="mt-2 chiffres">
+          {
+            horaires.services.map((s) => (
+              <li>
+                {s.nom}&nbsp;: {heureFr(s.debut)} – {heureFr(s.fin)}
+              </li>
+            ))
+          }
+        </ul>
+        <a href={lien("/reservation")} class="bouton bouton-plein mt-6">Réserver une table</a>
+      </div>
+    </div>
+
+    <div
+      class="mt-20 flex flex-col gap-6 border-t border-lait/20 pt-8 text-sm text-lait/80 lg:flex-row lg:items-center lg:justify-between"
+    >
+      <nav aria-label="Liens du pied de page">
+        <ul class="flex flex-wrap gap-x-6 gap-y-2">
+          <li><a href={lien("/carte")} class="lien-pied">La carte</a></li>
+          <li><a href={lien("/a-propos")} class="lien-pied">À propos</a></li>
+          <li><a href={lien("/galerie")} class="lien-pied">Galerie</a></li>
+          <li><a href={lien("/contact")} class="lien-pied">Infos & contact</a></li>
+          <li><a href={lien("/mentions-legales")} class="lien-pied">Mentions légales</a></li>
+          <li><a href={lien("/confidentialite")} class="lien-pied">Politique de confidentialité</a></li>
+        </ul>
+      </nav>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+        {
+          infos.instagram && (
+            <a href={infos.instagram} class="lien-pied inline-flex items-center gap-2" rel="noopener">
+              <Icon name="lucide:instagram" class="size-4" aria-hidden="true" />
+              Instagram
+            </a>
+          )
+        }
+        <span>© {annee} {infos.nom}</span>
+        <span
+          >Site d’origine conçu par <a href={infos.conceptionUrl} class="lien-pied" rel="noopener">{infos.conception}</a
+          ></span
+        >
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .lien-pied {
+    text-decoration: none;
+    transition: color 0.3s var(--ease-power3);
+  }
+
+  .lien-pied:hover {
+    color: var(--color-limone);
+  }
+</style>

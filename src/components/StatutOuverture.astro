@@ -1,0 +1,52 @@
+---
+// Pastille « Ouvert maintenant / Fermé », remplie par src/scripts/statut.ts (heure de Paris).
+// Sans JavaScript, elle reste masquée : les horaires écrits à côté suffisent.
+interface Props {
+  class?: string;
+}
+const { class: classe } = Astro.props;
+---
+
+<p class:list={["statut", classe]} data-statut hidden>
+  <span class="pastille" aria-hidden="true"></span>
+  <span><strong class="font-semibold" data-statut-etat></strong><span class="statut-detail" data-statut-detail></span></span>
+</p>
+
+<style>
+  .statut {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.45rem 0.95rem;
+    border: 1px solid color-mix(in oklab, currentColor 30%, transparent);
+    border-radius: 999px;
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+
+  .statut[hidden] {
+    display: none;
+  }
+
+  .statut-detail:not(:empty)::before {
+    content: "·";
+    margin-inline: 0.5em;
+    opacity: 0.6;
+  }
+
+  .pastille {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 999px;
+    background: #9aa3ab;
+  }
+
+  .statut[data-etat="ouvert"] .pastille {
+    background: #3f9d5a;
+    box-shadow: 0 0 0 4px color-mix(in oklab, #3f9d5a 25%, transparent);
+  }
+
+  .statut[data-etat="ferme"] .pastille {
+    background: var(--color-pomodoro);
+  }
+</style>

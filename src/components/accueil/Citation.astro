@@ -1,0 +1,44 @@
+---
+import Photo from "@/components/Photo.astro";
+import { fr } from "@/lib/typo-fr.mjs";
+
+interface Props {
+  texte: string;
+}
+const { texte } = Astro.props;
+---
+
+<section class="fond-sombre relative isolate overflow-hidden text-lait" aria-label="Citation">
+  <Photo nom="salle-fenetre" sizes="100vw" class="absolute inset-0 -z-10" position="50% 55%" />
+  <div class="citation-voile absolute inset-0 -z-10" aria-hidden="true"></div>
+  <figure class="conteneur flex min-h-[70svh] flex-col items-center justify-center py-section text-center">
+    <span class="guillemet" aria-hidden="true">«</span>
+    <blockquote>
+      <p class="citation-texte" data-titre-split>{fr(texte)}</p>
+    </blockquote>
+  </figure>
+</section>
+
+<style>
+  .citation-voile {
+    background: radial-gradient(ellipse at center, rgb(9 41 70 / 0.62) 0%, rgb(9 41 70 / 0.78) 100%);
+  }
+
+  .guillemet {
+    font-family: var(--font-titre);
+    font-size: var(--text-3xl);
+    line-height: 1;
+    color: var(--color-limone);
+  }
+
+  .citation-texte {
+    max-width: 22ch;
+    margin-top: 1rem;
+    font-family: var(--font-titre);
+    font-style: italic;
+    font-weight: 300;
+    font-size: var(--text-3xl);
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+</style>

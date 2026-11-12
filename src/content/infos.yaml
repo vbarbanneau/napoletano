@@ -1,0 +1,30 @@
+# Informations générales du restaurant. Source : ancien site napoletanodeauville.com.
+# Modifiez une valeur, enregistrez : le site se met à jour (en-tête, pied de page, contact, SEO).
+restaurant:
+  nom: Napoletano
+  signature: Cucina italiana
+  devise: Mangiare + bere + dolce
+  descriptionCourte: Chez NAPOLETANO, restaurant italien à Deauville, chaque bouchée est une escapade gourmande en Italie.
+  adresse:
+    rue: 44 rue Mirabeau
+    codePostal: "14800"
+    ville: Deauville
+    pays: FR
+  # Coordonnées de la Base Adresse Nationale (api-adresse.data.gouv.fr) pour « 44 Rue Mirabeau 14800 Deauville ».
+  geo:
+    lat: 49.360707
+    lng: 0.078731
+  telephone: 02 31 81 60 23
+  telephoneInternational: "+33231816023"
+  # TODO(contenu): aucune adresse e-mail sur l'ancien site (point 6).
+  email: ~
+  # TODO(contenu): handle visible sur la carte imprimée (« @napoletanodeauville ») ; lien à confirmer (point 7).
+  instagram: https://www.instagram.com/napoletanodeauville/
+  reservation:
+    service: Zenchef
+    restaurantId: "376247"
+    url: https://bookings.zenchef.com/results?rid=376247
+  siteUrl: https://www.napoletanodeauville.com
+  siret: 938 822 889
+  conception: HBSTUDIO
+  conceptionUrl: http://studiohbe.com/

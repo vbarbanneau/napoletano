@@ -1,0 +1,102 @@
+---
+import { Image } from "astro:assets";
+import { getEntry } from "astro:content";
+import affiche from "@/assets/documents/menu-saint-sylvestre.png";
+import EnTetePage from "@/components/EnTetePage.astro";
+import Base from "@/layouts/Base.astro";
+import { lien } from "@/lib/liens";
+import { prixAffiche } from "@/lib/prix";
+import { fr } from "@/lib/typo-fr.mjs";
+
+const page = await getEntry("pages", "saint-sylvestre");
+if (!page) throw new Error("src/content/pages/saint-sylvestre.md introuvable");
+const { titre, menu = [], prix } = page.data;
+---
+
+<Base titre={page.data.seoTitre} description={page.data.description}>
+  <EnTetePage surtitre="Nouvel An" titre={titre}>
+    {/* TODO(contenu): menu de la dernière Saint-Sylvestre ; le propriétaire doit confirmer 2026 (point 8). */}
+    <p class="text-sm">{fr("Menu de la dernière Saint-Sylvestre. Renseignez-vous par téléphone pour cette année.")}</p>
+    <a href={lien("/reservation")} class="bouton bouton-plein">Réserver</a>
+  </EnTetePage>
+
+  <div class="conteneur pb-section">
+    <div class="grille gap-y-12">
+      <section class="menu-fete fond-sombre col-span-12 bg-nuit text-lait lg:col-span-6" aria-label="Le menu">
+        {
+          prix && (
+            <p class="menu-prix chiffres">
+              <span class="sr-only">Prix du menu : </span>
+              {prixAffiche(prix.replace("€", ""))}
+            </p>
+          )
+        }
+        {
+          menu.map((m) => (
+            <div class="menu-etape">
+              <h2 class="surtitre text-limone">{m.titre}</h2>
+              <ul class="mt-4 space-y-2">
+                {m.choix.map((c, i) => (
+                  <>
+                    {i > 0 && (
+                      <li class="menu-ou" aria-hidden="true">
+                        ou
+                      </li>
+                    )}
+                    <li class="menu-plat">
+                      {i > 0 && <span class="sr-only">ou </span>}
+                      {fr(c)}
+                    </li>
+                  </>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </section>
+
+      <figure class="col-span-12 lg:col-span-5 lg:col-start-8">
+        <Image
+          src={affiche}
+          alt=""
+          widths={[480, 720, 1080]}
+          sizes="(min-width: 64rem) 38vw, 100vw"
+          class="h-auto w-full"
+          loading="lazy"
+        />
+        <figcaption class="mt-3 text-xs opacity-75">L’affiche d’origine (même menu, version image).</figcaption>
+      </figure>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .menu-fete {
+    padding: clamp(2rem, 5vw, 4rem);
+    text-align: center;
+  }
+
+  .menu-prix {
+    font-family: var(--font-titre);
+    font-size: var(--text-3xl);
+    font-weight: 300;
+    color: var(--color-limone);
+  }
+
+  .menu-etape {
+    margin-top: 2.5rem;
+  }
+
+  .menu-plat {
+    font-family: var(--font-titre);
+    font-size: var(--text-lg);
+    line-height: 1.3;
+  }
+
+  .menu-ou {
+    font-family: var(--font-titre);
+    font-style: italic;
+    font-size: var(--text-sm);
+    opacity: 0.7;
+  }
+</style>

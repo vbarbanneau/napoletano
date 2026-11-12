@@ -1,0 +1,9 @@
+---
+import { getEntry } from "astro:content";
+import PageTexte from "@/components/PageTexte.astro";
+
+const page = await getEntry("pages", "mentions-legales");
+if (!page) throw new Error("src/content/pages/mentions-legales.md introuvable");
+---
+
+<PageTexte page={page} />

@@ -1,0 +1,21 @@
+---
+// TODO(contenu): l'ancien site n'a qu'un PNG du monogramme ; le logotype « NAPOLETANO » est écrit en texte, en Barlet (point 13).
+import { getImage } from "astro:assets";
+import logo from "@/assets/brand/monogramme.png";
+
+interface Props {
+  class?: string;
+  /** Texte alternatif ; vide = décoratif (le nom est écrit à côté). */
+  label?: string;
+}
+const { class: classe, label } = Astro.props;
+// Le PNG d'origine (55 Ko) ne sert que de masque : une version WebP réduite suffit (affichée à 4 rem au plus).
+const masque = await getImage({ src: logo, format: "webp", width: 160 });
+---
+
+<span
+  class:list={["monogramme", classe]}
+  style={`--masque:url(${masque.src})`}
+  role={label ? "img" : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : "true"}></span>

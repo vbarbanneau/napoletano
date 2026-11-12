@@ -1,0 +1,121 @@
+# Source : PDF de la carte (avril 2025), page 4.
+titre: Bevande
+ordre: 11
+groupe: bevande
+sousSections:
+  - titre: Pressions
+    plats:
+      - nom: Bière Moretti
+        detail: 25 cl - 50 cl
+        prix: "5 - 10"
+      - nom: Cidre brut
+        detail: 25 cl - 50 cl
+        prix: "5 - 10"
+  - titre: Bières
+    plats:
+      - nom: Peroni
+        detail: 33 cl
+        prix: "6"
+      - nom: Heineken 00
+        detail: 33 cl
+        prix: "5"
+  - titre: Cocktails
+    plats:
+      - nom: Americano
+        detail: 10 cl
+        prix: "10"
+      - nom: Negroni
+        detail: 12 cl
+        prix: "10"
+      - nom: Spritz
+        detail: 20 cl (Aperol, Campari, Sureau, Limoncello)
+        prix: "10"
+      - nom: Mojito
+        detail: 20 cl
+        prix: "12"
+      - nom: Moscow Mule
+        detail: 20 cl
+        prix: "12"
+      - nom: Bellini
+        detail: 15 cl
+        prix: "10"
+      - nom: Cocktail du moment
+        prix: "12"
+  - titre: Aperitivi
+    plats:
+      - nom: Kir Cassis ou Pêche
+        detail: 15 cl
+        prix: "5"
+      - nom: Martini Bianco/Rosso
+        detail: 4 cl
+        prix: "6"
+      - nom: Campari 4 cl/San Bitter 10 cl
+        prix: "7"
+      - nom: Ricard
+        detail: 2 cl
+        prix: "5"
+  - titre: Alcools - 4 cl
+    plats:
+      - nom: Smirnoff/Belvedere
+        prix: "9/12"
+      - nom: Bombay Dry/Malfy
+        prix: "9/12"
+      - nom: Sailor Jerry/Don Papa
+        prix: "9/12"
+      - nom: Clan Campbell/Chivas
+        prix: "9/12"
+      - nom: Sup Soda
+        prix: "2"
+  - titre: Digestivi
+    plats:
+      - nom: Limoncello Wolsher Bio
+        detail: 4 cl
+        prix: "8"
+      - nom: Limoncello du moment
+        detail: 4 cl
+        prix: "6"
+      - nom: Amaretto Adriatico roasted
+        detail: 4 cl
+        prix: "10"
+      - nom: Amaretto du moment
+        detail: 4 cl
+        prix: "8"
+      - nom: Menthe pastille
+        detail: 4 cl
+        prix: "8"
+  - titre: Bibite
+    plats:
+      - nom: Coca - Coca Zero
+        prix: "5"
+      - nom: Coca Zero
+        prix: "5"
+      - nom: Orangina
+        prix: "5"
+      - nom: Fuze-Tea
+        prix: "5"
+      - nom: Limonade italienne
+        detail: menthe citron, nature, orange sanguine
+        prix: "5"
+      - nom: San Pellegrino
+        prix: "5"
+      - nom: Evian
+        prix: "5"
+      - nom: Jus de fruits
+        detail: orange, pomme, pamplemousse, tomate, ananas
+        prix: "5"
+  - titre: Caffetteria
+    plats:
+      - nom: Espresso / Ristretto
+        prix: "2,5"
+      - nom: Lungo
+        prix: "2,5"
+      - nom: Decaffeinato
+        prix: "3"
+      - nom: Macchiato
+        prix: "3"
+      - nom: Latte
+        prix: "5"
+      - nom: Doppio
+        prix: "5"
+      - nom: Cappuccino
+        prix: "6"

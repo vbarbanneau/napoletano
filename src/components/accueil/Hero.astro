@@ -1,0 +1,106 @@
+---
+import { Icon } from "astro-icon/components";
+import Monogramme from "@/components/Monogramme.astro";
+import Photo from "@/components/Photo.astro";
+import type { Infos } from "@/lib/donnees";
+import { lien } from "@/lib/liens";
+
+interface Props {
+  infos: Infos;
+}
+const { infos } = Astro.props;
+const [mangiare, bere, dolce] = infos.devise.split("+").map((m) => m.trim());
+---
+
+<section class="hero fond-sombre relative isolate flex min-h-[100svh] flex-col text-lait" aria-labelledby="hero-titre">
+  <Photo
+    nom="salle-assiettes-murales"
+    sizes="100vw"
+    priorite
+    class="hero-photo absolute inset-0 -z-10"
+    position="50% 40%"
+  />
+  <div class="hero-voile absolute inset-0 -z-10" aria-hidden="true"></div>
+
+  <div class="conteneur relative flex flex-1 flex-col justify-end pt-32 pb-28 lg:pb-20">
+    <div class="grille items-end gap-y-10">
+      <div class="col-span-12 lg:col-span-9">
+        <p class="entree surtitre flex items-center gap-3 text-limone">
+          <Monogramme class="h-6 text-limone" />
+          {infos.signature} · {infos.adresse.ville}
+        </p>
+        <h1 id="hero-titre" class="entree hero-titre logotype-barlet mt-5" style="--retard: 90ms">{infos.nom}</h1>
+        <p class="entree hero-devise mt-5" style="--retard: 220ms">
+          {mangiare}{" "}<span class="text-limone" aria-hidden="true">+</span>{" "}{bere}{" "}
+          <span class="text-limone" aria-hidden="true">+</span>{" "}{dolce}
+        </p>
+      </div>
+      <div class="entree col-span-12 flex flex-wrap gap-3 lg:col-span-3 lg:justify-end" style="--retard: 320ms">
+        <a href={lien("/reservation")} class="bouton bouton-plein">Réserver</a>
+        <a href={lien("/carte")} class="bouton bouton-contour">Voir la carte</a>
+      </div>
+    </div>
+  </div>
+
+  <a href="#apres-hero" class="defiler hidden md:flex" aria-label="Découvrir la suite">
+    <Icon name="lucide:arrow-right" class="size-4 rotate-90" aria-hidden="true" />
+  </a>
+</section>
+<div id="apres-hero"></div>
+
+<style>
+  /* Entrée du hero en CSS seul : rien ne dépend de JavaScript, et rien ne bouge si l'animation est réduite. */
+  @media (prefers-reduced-motion: no-preference) {
+    .entree {
+      animation: napo-entree 1.1s var(--ease-expo) var(--retard, 0ms) backwards;
+    }
+
+    /* Le titre est l'élément LCP : il ne part jamais de l'opacité zéro, il glisse seulement. */
+    .hero-titre.entree {
+      animation-name: napo-glisse;
+    }
+  }
+
+  @keyframes napo-glisse {
+    from {
+      transform: translateY(0.14em);
+    }
+  }
+
+  .hero-voile {
+    background:
+      linear-gradient(180deg, rgb(9 41 70 / 0.55) 0%, rgb(9 41 70 / 0.05) 30%, rgb(9 41 70 / 0.1) 55%, rgb(9 41 70 / 0.82) 100%);
+  }
+
+  .hero-titre {
+    /* Plafonné à la largeur utile : en Barlet, « NAPOLETANO » mesure 6,23 fois la taille du corps. */
+    font-size: min(var(--text-display), calc((100vw - 2 * var(--spacing-marge)) / 6.5));
+    line-height: 0.92;
+  }
+
+  .hero-devise {
+    font-family: var(--font-titre);
+    font-style: italic;
+    font-weight: 300;
+    font-size: var(--text-xl);
+    letter-spacing: 0.01em;
+  }
+
+  .defiler {
+    position: absolute;
+    left: 50%;
+    bottom: 1.5rem;
+    translate: -50% 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgb(247 243 236 / 0.4);
+    border-radius: 999px;
+    transition: border-color 0.3s;
+  }
+
+  .defiler:hover {
+    border-color: var(--color-lait);
+  }
+</style>

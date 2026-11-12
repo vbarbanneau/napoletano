@@ -1,0 +1,87 @@
+---
+import LignePlat from "@/components/carte/LignePlat.astro";
+import Photo from "@/components/Photo.astro";
+import { getCarte } from "@/lib/donnees";
+import { lien } from "@/lib/liens";
+import { fr } from "@/lib/typo-fr.mjs";
+
+interface Props {
+  surtitre: string;
+  texte: string;
+}
+const { surtitre, texte } = Astro.props;
+
+// Un avant-goût : les premiers plats de trois rubriques, tirés de src/content/carte (prix à jour automatiquement).
+const RUBRIQUES = ["01-antipasti", "04-pizza-napoletana", "03-pasta-fresca"];
+const NOMBRE = 3;
+const carte = await getCarte();
+const extraits = RUBRIQUES.map((id) => carte.find((c) => c.id === id))
+  .filter((c) => c !== undefined)
+  .map((c) => ({ id: c.id, titre: c.data.titre, plats: (c.data.plats ?? []).slice(0, NOMBRE) }));
+---
+
+<section class="bg-marbre py-section" aria-labelledby="carte-titre">
+  <div class="conteneur">
+    <div class="grille gap-y-8 lg:items-end">
+      <div class="col-span-12 lg:col-span-6">
+        <h2 id="carte-titre" class="surtitre text-pomodoro">{surtitre}</h2>
+        <p class="carte-accroche mt-6" data-titre-split>{fr(texte)}</p>
+      </div>
+      <div class="col-span-12 lg:col-span-5 lg:col-start-8">
+        <Photo
+          nom="pizzas-vue-dessus"
+          sizes="(min-width: 64rem) 38vw, 100vw"
+          class="relative aspect-[16/10]"
+          revele
+        />
+      </div>
+    </div>
+
+    <div class="mt-16 grid gap-x-[var(--spacing-gouttiere)] gap-y-14 md:grid-cols-2 lg:mt-24 lg:grid-cols-3">
+      {
+        extraits.map((r) => (
+          <div class="rubrique" data-apparait>
+            <h3 class="rubrique-titre">{r.titre}</h3>
+            <ul class="mt-6 space-y-6">
+              {r.plats.map((p) => (
+                <li>
+                  <LignePlat nom={p.nom} prix={p.prix} description={p.description} />
+                </li>
+              ))}
+            </ul>
+            <a href={lien(`/carte#${r.id}`)} class="lien-souligne mt-7 inline-block text-sm font-medium text-marine">
+              Toute la rubrique {r.titre}
+            </a>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="mt-16 flex flex-wrap gap-3 lg:mt-20">
+      <a href={lien("/carte")} class="bouton bouton-plein">Voir toute la carte</a>
+      <a href={lien("/reservation")} class="bouton bouton-marine">Réserver une table</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .carte-accroche {
+    font-family: var(--font-titre);
+    font-size: var(--text-xl);
+    font-weight: 350;
+    line-height: 1.25;
+    text-wrap: pretty;
+    color: var(--color-marine);
+  }
+
+  .rubrique {
+    border-top: 1px solid color-mix(in oklab, var(--color-marine) 30%, transparent);
+    padding-top: 1.5rem;
+  }
+
+  .rubrique-titre {
+    font-size: var(--text-xl);
+    font-style: italic;
+    color: var(--color-marine);
+  }
+</style>

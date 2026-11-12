@@ -1,0 +1,62 @@
+# Source : PDF de la carte (avril 2025), page 3. Prix au verre (15 cl) et à la bouteille (75 cl).
+# Une valeur vide (~) signifie « non servi au verre ».
+titre: Vini
+ordre: 10
+groupe: bevande
+colonnes: ["15 cl", "75 cl"]
+sousSections:
+  - titre: Vini bianchi
+    plats:
+      - nom: Pinot Grigio - IGT Terre Siciliane - Vinistella - La Passione Bio
+        prix: ["6", "26"]
+      - nom: Grillo - Sicilia DOC - Cademusa
+        prix: [~, "28"]
+      - nom: Chardonnay - Friuli Aquileia DOC - Ca Bolani
+        prix: ["7", "33"]
+      - nom: Pecorino - Terre di Chieti IGT Di Berardino - Volo
+        prix: [~, "36"]
+      - nom: Vermentino - IGT Isola dei Nuraghi - Saragat
+        prix: [~, "39"]
+  - titre: Vini rosati
+    plats:
+      - nom: AOP Côte de Provence - Celliers de Ramatuelle
+        prix: ["6", "26"]
+      - nom: Pinot grigio - Friuli DOC - Puiattino Ramato
+        prix: ["7", "29"]
+      - nom: AOP Côte de Provence - Minuty Coté Presqu’île
+        prix: [~, "38"]
+  - titre: Vini rossi
+    plats:
+      - nom: Bardolino Rosso DOC - Terre di Verona
+        prix: ["5", "24"]
+      - nom: Barbera d'Asti DOC - Poggio Le Coste
+        prix: [~, "29"]
+      - nom: Montepulciano d’Abruzzo DOC - Di Berardino - Bio
+        prix: [~, "32"]
+      - nom: Valpolicella DOC - Bertani
+        prix: [~, "35"]
+      - nom: Primitivo IGT Salento - Terrame
+        prix: ["8", "38"]
+      - nom: Nero d’Avola Sicilia DOC - Amira
+        prix: [~, "39"]
+      - nom: Chianti Classico DOCG - Castello di Albola Bio
+        prix: [~, "41"]
+      - nom: Dolcetto d'Alba DOC - Gianfranco Alessandria
+        prix: [~, "46"]
+      - nom: Etna Rosso DOC - Tornatore
+        prix: [~, "52"]
+  - titre: Frizzanti
+    plats:
+      - nom: Lambrusco rosso dolce DOC - Medici Ermete
+        prix: ["6", "25"]
+      - nom: Promosso Blanco Italiano
+        prix: ["6", "25"]
+      - nom: Promosso Rosato Italiano
+        prix: ["6", "25"]
+      - nom: Prosecco DOC millesimato - Dissegna
+        prix: [~, "34"]
+  - titre: Champagne
+    plats:
+      - nom: Haton Brut Réserve
+        prix: [~, "65"]
+        description: "Au verre (12 cl) : 12"

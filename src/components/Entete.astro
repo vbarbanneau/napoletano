@@ -1,0 +1,270 @@
+---
+import { Icon } from "astro-icon/components";
+import { lien, sansBase } from "@/lib/liens";
+import Monogramme from "./Monogramme.astro";
+
+interface Props {
+  /** L'en-tête démarre transparent, en clair, au-dessus d'une photo plein écran. */
+  surHero?: boolean;
+  telephone: string;
+  telephoneInternational: string;
+}
+
+const { surHero = false, telephone, telephoneInternational } = Astro.props;
+const chemin = sansBase(Astro.url.pathname).replace(/\/$/, "") || "/";
+const liens = [
+  { href: "/carte", label: "La carte" },
+  { href: "/a-propos", label: "À propos" },
+  { href: "/galerie", label: "Galerie" },
+  { href: "/contact", label: "Infos & contact" },
+];
+const actif = (href: string) => chemin === href || chemin.startsWith(`${href}/`);
+---
+
+<header class="entete" data-entete data-sur-hero={surHero ? "" : undefined}>
+  <div class="conteneur flex items-center justify-between gap-4 entete-barre">
+    <a href={lien("/")} class="logo flex items-center gap-3 no-underline" aria-label="Napoletano, accueil">
+      <Monogramme class="logo-mono" />
+      <span class="logotype logotype-barlet">Napoletano</span>
+    </a>
+
+    <nav aria-label="Navigation principale" class="hidden lg:block">
+      <ul class="flex items-center gap-8">
+        {
+          liens.map((l) => (
+            <li>
+              <a
+                href={lien(l.href)}
+                class="lien-nav"
+                aria-current={actif(l.href) ? "page" : undefined}
+              >
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2 sm:gap-3">
+      <a
+        href={`tel:${telephoneInternational}`}
+        class="hidden xl:inline-flex items-center gap-2 text-sm font-medium chiffres lien-tel"
+      >
+        <Icon name="lucide:phone" class="size-4" aria-hidden="true" />
+        {telephone}
+      </a>
+      <a href={lien("/reservation")} class="bouton bouton-plein bouton-entete">Réserver</a>
+      <button
+        type="button"
+        class="bouton-menu bouton-menu-entete"
+        popovertarget="menu-mobile"
+        aria-label="Ouvrir le menu"
+      >
+        <Icon name="lucide:menu" class="size-6" aria-hidden="true" is:inline />
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="menu-mobile" popover class="menu-mobile fond-sombre">
+  <div class="flex h-full flex-col">
+    <div class="conteneur flex items-center justify-between entete-barre">
+      <a href={lien("/")} class="logo flex items-center gap-3 no-underline" aria-label="Napoletano, accueil">
+        <Monogramme class="logo-mono" />
+        <span class="logotype logotype-barlet">Napoletano</span>
+      </a>
+      <button
+        type="button"
+        class="bouton-menu"
+        popovertarget="menu-mobile"
+        popovertargetaction="hide"
+        aria-label="Fermer le menu"
+      >
+        <Icon name="lucide:x" class="size-7" aria-hidden="true" />
+      </button>
+    </div>
+    <nav aria-label="Navigation mobile" class="conteneur mt-10 flex-1">
+      <ul class="flex flex-col gap-2">
+        <li><a href={lien("/")} class="lien-menu-mobile" aria-current={chemin === "/" ? "page" : undefined}>Accueil</a></li>
+        {
+          liens.map((l) => (
+            <li>
+              <a href={lien(l.href)} class="lien-menu-mobile" aria-current={actif(l.href) ? "page" : undefined}>
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a href={lien("/reservation")} class="lien-menu-mobile" aria-current={actif("/reservation") ? "page" : undefined}
+            >Réservation</a
+          >
+        </li>
+      </ul>
+    </nav>
+    <p class="conteneur pb-28 text-sm opacity-80">
+      <a href={`tel:${telephoneInternational}`} class="chiffres">{telephone}</a>
+    </p>
+  </div>
+</div>
+
+<style>
+  .entete {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 50;
+    color: var(--color-marine);
+    background: var(--color-lait);
+    transition:
+      background-color 0.6s var(--ease-power3),
+      color 0.6s var(--ease-power3),
+      box-shadow 0.6s var(--ease-power3);
+  }
+
+  :global(.js) .entete {
+    position: fixed;
+  }
+
+  .entete-barre {
+    height: 5.5rem;
+    transition: height 0.6s var(--ease-expo);
+  }
+
+  .entete[data-sur-hero] {
+    background: transparent;
+    color: var(--color-lait);
+  }
+
+  .entete.est-compact {
+    background: color-mix(in oklab, var(--color-lait) 94%, transparent);
+    color: var(--color-marine);
+    box-shadow: 0 1px 0 color-mix(in oklab, var(--color-marine) 12%, transparent);
+    backdrop-filter: blur(10px);
+  }
+
+  .entete.est-compact .entete-barre {
+    height: 4rem;
+  }
+
+  .logo {
+    color: inherit;
+  }
+
+  .logo :global(.logo-mono) {
+    height: 2.4rem;
+    transition: height 0.6s var(--ease-expo);
+  }
+
+  .entete.est-compact .logo :global(.logo-mono) {
+    height: 1.9rem;
+  }
+
+  .logotype {
+    font-size: 1.3rem;
+    line-height: 1;
+    letter-spacing: 0.03em;
+  }
+
+  .lien-nav {
+    position: relative;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    padding-block: 0.4rem;
+  }
+
+  .lien-nav::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.5s var(--ease-expo);
+  }
+
+  .lien-nav:hover::after,
+  .lien-nav[aria-current="page"]::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .lien-tel {
+    text-decoration: none;
+  }
+
+  .bouton-entete {
+    min-height: 2.6rem;
+    padding: 0.6em 1.2em;
+  }
+
+  .bouton-menu {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  @media (min-width: 64rem) {
+    .bouton-menu-entete {
+      display: none;
+    }
+  }
+
+  @media (max-width: 25.99rem) {
+    .logotype {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+
+  .menu-mobile {
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    padding: 0;
+    background: var(--color-marine);
+    color: var(--color-lait);
+  }
+
+  .menu-mobile:popover-open {
+    animation: menu-entree 0.5s var(--ease-expo);
+  }
+
+  @keyframes menu-entree {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+
+  .lien-menu-mobile {
+    display: block;
+    font-family: var(--font-titre);
+    font-size: var(--text-2xl);
+    font-weight: 300;
+    line-height: 1.25;
+    text-decoration: none;
+  }
+
+  .lien-menu-mobile[aria-current="page"] {
+    font-style: italic;
+    color: var(--color-limone);
+  }
+
+</style>

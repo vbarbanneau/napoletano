@@ -1,0 +1,9 @@
+---
+import { getEntry } from "astro:content";
+import PageTexte from "@/components/PageTexte.astro";
+
+const page = await getEntry("pages", "confidentialite");
+if (!page) throw new Error("src/content/pages/confidentialite.md introuvable");
+---
+
+<PageTexte page={page} />

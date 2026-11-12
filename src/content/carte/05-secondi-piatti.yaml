@@ -1,0 +1,20 @@
+# Source : page MENU de l'ancien site (image « 2.png »).
+titre: Secondi piatti
+ordre: 5
+groupe: cucina
+plats:
+  - nom: Daurade e caponata
+    prix: "19"
+    description: Filet de daurade rôti, huile d’olive, caponata maison
+  - nom: Aubergine parmigiana
+    prix: "16"
+    description: Aubergine rôtie, sauce tomate San Marzano, parmesan DOP gratinée, roquette
+  - nom: Escalope milanaise
+    prix: "21"
+    description: Escalope de veau panée maison, linguine tomates San Marzano
+  - nom: Scaloppine al limone
+    prix: "17"
+    description: Escalope de poulet, citron, paccheri
+  - nom: Scaloppine al funghi
+    prix: "17"
+    description: Escalope de poulet, crème, champignons, ail, persil, paccheri

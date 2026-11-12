@@ -1,0 +1,43 @@
+# Source : page MENU de l'ancien site (image « 2.png »).
+titre: Pasta fresca
+ordre: 3
+groupe: cucina
+intro: Pâtes fraîches maison al bronzo - Sauces faites maison
+plats:
+  - nom: Paccheri quattro formaggi
+    prix: "15"
+    description: Taleggio, mascarpone, gorgonzola DOP, pecorino, noix
+  - nom: Linguine pesto genovese
+    prix: "14"
+    description: Basilic frais, pignons de pin, ail, ricotta, huile d’olive, pecorino et parmesan DOP
+  - nom: Linguine tomates San Marzano
+    prix: "12"
+    description: Sauce tomate San Marzano maison
+    supplement: Supplément stracciatella +3€
+  - nom: Paccheri alla norma
+    prix: "15"
+    description: Tomates San Marzano, aubergine, ricotta
+  - nom: Conchiglie al ragu
+    prix: "16"
+    description: Tomates San Marzano, paleron de bœuf, pancetta, carottes, céleri, oignons
+  - nom: Linguine cacio e pepe
+    prix: "13"
+    description: Pecorino, poivre noir
+  - nom: Conchiglie alla strombolana
+    prix: "15"
+    description: Tomates San Marzano, câpres, thon, olives noires
+  - nom: Mafaldine al tartufo
+    prix: "20"
+    description: Crème de truffe, truffe fraîche d’été
+  - nom: Linguine aglio e olio
+    prix: "12"
+    description: Ail rôti, huile d’olive
+  - nom: Paccheri all’arrabbiata
+    prix: "13"
+    description: Tomates San Marzano, ail, piments oiseaux, basilic
+  - nom: Conchiglie al funghi
+    prix: "14"
+    description: Crème, champignons, ail et persil
+  - nom: Mafaldine al limone
+    prix: "13"
+    description: Beurre, citron

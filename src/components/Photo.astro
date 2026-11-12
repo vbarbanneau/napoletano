@@ -1,0 +1,57 @@
+---
+import { Picture } from "astro:assets";
+import { ALTS, lqip, type NomPhoto, photo } from "@/lib/photos";
+
+interface Props {
+  nom: NomPhoto;
+  /** Attribut `sizes` : largeur affichée de l'image selon l'écran. */
+  sizes: string;
+  class?: string;
+  imgClass?: string;
+  /** Image principale (LCP) : chargement immédiat et prioritaire. */
+  priorite?: boolean;
+  alt?: string;
+  largeurs?: number[];
+  position?: string;
+  /** Dévoilement au scroll (clip-path), géré par src/scripts/mouvement.ts. */
+  revele?: boolean;
+}
+
+const {
+  nom,
+  sizes,
+  class: classe,
+  imgClass,
+  priorite = false,
+  alt,
+  // 800 couvre un téléphone de 412 px à 1,75x (721 px) sans passer au fichier de 1080.
+  largeurs = [480, 800, 1080, 1440, 1920, 2400],
+  position = "center",
+  revele = false,
+} = Astro.props;
+const src = photo(nom);
+const fond = await lqip(nom);
+const widths = largeurs.filter((w) => w <= src.width);
+---
+
+<div
+  class:list={["photo overflow-hidden bg-marbre", classe ?? "relative"]}
+  style={`background-image:url(${fond});background-size:cover;background-position:${position}`}
+  data-revele={revele ? "" : undefined}
+>
+  <Picture
+    src={src}
+    alt={alt ?? ALTS[nom]}
+    formats={["avif", "webp"]}
+    fallbackFormat="jpg"
+    widths={widths}
+    sizes={sizes}
+    quality={priorite ? 60 : 55}
+    loading={priorite ? "eager" : "lazy"}
+    fetchpriority={priorite ? "high" : "auto"}
+    decoding={priorite ? "sync" : "async"}
+    pictureAttributes={{ class: "block h-full w-full" }}
+    class:list={["block h-full w-full object-cover", imgClass]}
+    style={`object-position:${position}`}
+  />
+</div>

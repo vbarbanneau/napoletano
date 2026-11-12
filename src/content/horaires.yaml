@@ -1,0 +1,21 @@
+# Horaires d'ouverture. Source : ancien site (« TOUS LES JOURS 12:00 - 14:30 / 19:00 - 22:30 — FERMÉ MERCREDI »).
+# - services : les créneaux d'ouverture, identiques chaque jour d'ouverture (format HH:MM).
+# - joursFermes : jours de fermeture hebdomadaire (lundi, mardi, mercredi, jeudi, vendredi, samedi, dimanche).
+# - exceptions : fermetures ou ouvertures exceptionnelles, par date (AAAA-MM-JJ). Exemple :
+#     - date: "2026-12-24"
+#       ferme: true
+#       note: Fermeture exceptionnelle
+#   ou, pour des horaires spéciaux ce jour-là :
+#     - date: "2026-12-31"
+#       services: [{ debut: "19:00", fin: "23:59" }]
+semaine:
+  resume: Le Napoletano vous accueille tous les jours pour le service du midi et du soir excepté le mercredi.
+  services:
+    - nom: Déjeuner
+      debut: "12:00"
+      fin: "14:30"
+    - nom: Dîner
+      debut: "19:00"
+      fin: "22:30"
+  joursFermes: [mercredi]
+  exceptions: []

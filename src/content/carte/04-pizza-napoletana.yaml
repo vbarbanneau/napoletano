@@ -1,0 +1,47 @@
+# Source : page MENU de l'ancien site (image « 2.png »).
+titre: Pizza napoletana
+ordre: 4
+groupe: cucina
+plats:
+  - nom: Napoletana
+    prix: "12"
+    description: Tomates des Pouilles, huile d’olive à l’ail, anchois, olives Taggiasche
+  - nom: Margherita
+    prix: "12"
+    description: Tomates des Pouilles, Mozzarella fior di latte, huile d’olive basilic, parmesan DOP
+  - nom: Regina
+    prix: "14"
+    description: Tomates des Pouilles Mozzarella fior di latte, jambon aux herbes, champignons, huile d’olive, basilic
+  - nom: 4 Formaggi
+    prix: "16"
+    description: Crème de mascarpone, Mozzarella fior di latte, gorgonzola DOP, taleggio DOP, noix concassées, basilic
+  - nom: Verdura
+    prix: "14"
+    description: Tomates des Pouilles, Mozzarella fior di latte, champignons, aubergines, poivrons, basilic
+  - nom: Pistacchio mortadella
+    prix: "16"
+    description: Crème de mascarpone, Mozzarella fior di latte, mortadelle à la pistache, stracciatella, pistaches concassées, basilic, huile de pistache
+  - nom: Burrata e rucola
+    prix: "17"
+    description: Tomates des Pouilles, Mozzarella fior di latte, burratina, tomates confites, pesto, roquette
+  - nom: Diavola
+    prix: "14"
+    description: Tomates des Pouilles, Mozzarella fior di latte, saucisse piquante napolitaine, oignons rouges et basilic
+  - nom: Tartufo
+    prix: "20"
+    description: Crème de truffe, Mozzarella fior di latte, champignons, truffe fraîche d’été
+  - nom: Parma
+    prix: "17"
+    description: Crème de mascarpone, Mozzarella fior di latte, champignons, jambon de parme
+  - nom: Tonno
+    prix: "16"
+    description: Crème de mascarpone, Mozzarella fior di latte, thon à l’huile, câpres et oignons rouges
+  - nom: Montebianca
+    prix: "18"
+    description: Crème de mascarpone, Mozzarella fior di latte, taleggio, bresaola
+  - nom: Quattro stagioni
+    prix: "17"
+    description: Tomates des Pouilles, Mozzarella fior di latte, jambon aux herbes, champignons, artichaut à la romaine, olives Taggiasche, huile d’olive, basilic
+  - nom: Fuoco e formaggi
+    prix: "17"
+    description: Tomates des Pouilles, Mozzarella fior di latte, gorgonzola DOP, saucisse piquante napolitaine et jambon aux herbes

@@ -1,0 +1,72 @@
+---
+import { Icon } from "astro-icon/components";
+import type { Infos } from "@/lib/donnees";
+import { lien, lienItineraire } from "@/lib/liens";
+
+interface Props {
+  infos: Infos;
+}
+const { infos } = Astro.props;
+---
+
+<nav class="barre-mobile fond-sombre" aria-label="Actions rapides">
+  <a href={`tel:${infos.telephoneInternational}`} class="action">
+    <Icon name="lucide:phone" class="size-5" aria-hidden="true" />
+    <span>Appeler</span>
+  </a>
+  <a href={lienItineraire(infos)} class="action" rel="noopener">
+    <Icon name="lucide:navigation" class="size-5" aria-hidden="true" />
+    <span>Itinéraire</span>
+  </a>
+  <a href={lien("/reservation")} class="action action-reserver">
+    <Icon name="lucide:calendar-check" class="size-5" aria-hidden="true" />
+    <span>Réserver</span>
+  </a>
+</nav>
+
+<style>
+  .barre-mobile {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.2fr;
+    background: var(--color-nuit);
+    color: var(--color-lait);
+    padding-bottom: env(safe-area-inset-bottom);
+    box-shadow: 0 -1px 0 color-mix(in oklab, var(--color-lait) 14%, transparent);
+  }
+
+  @media (min-width: 64rem) {
+    .barre-mobile {
+      display: none;
+    }
+  }
+
+  .action {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    min-height: 3.75rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .action + .action {
+    border-left: 1px solid color-mix(in oklab, var(--color-lait) 14%, transparent);
+  }
+
+  .action-reserver {
+    background: var(--color-pomodoro);
+    border-left: 0 !important;
+  }
+
+  .action:focus-visible {
+    outline-offset: -4px;
+  }
+</style>

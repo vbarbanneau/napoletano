@@ -1,0 +1,20 @@
+---
+import EnTetePage from "@/components/EnTetePage.astro";
+import Galerie from "@/components/Galerie.astro";
+import Base from "@/layouts/Base.astro";
+import { GALERIE } from "@/lib/photos";
+---
+
+<Base
+  titre="Galerie | Napoletano, restaurant italien à Deauville"
+  description="La salle bleu nuit aux assiettes peintes, les pizzas napolitaines, la burrata et les antipasti du Napoletano à Deauville, en photos."
+  imagePartage="pizzas-vue-dessus"
+>
+  <EnTetePage surtitre="En images" titre="Galerie">
+    <p>{GALERIE.length} photos de la salle et de la table. Sélectionnez une photo pour l’agrandir.</p>
+  </EnTetePage>
+
+  <div class="conteneur pb-section">
+    <Galerie photos={GALERIE} variante="grille" label="Toutes les photos du Napoletano" />
+  </div>
+</Base>

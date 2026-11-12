@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+_source/*
+!_source/inventaire.json
+.lighthouse/
+*.log
+.env
+.cache/
+# Captures d'audit : lourdes, régénérées par l'audit, gardées en local seulement.
+docs/captures/

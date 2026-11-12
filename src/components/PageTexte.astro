@@ -1,0 +1,38 @@
+---
+// Pages de texte long (mentions légales, confidentialité) : Markdown rendu dans une colonne lisible.
+import { type CollectionEntry, render } from "astro:content";
+import EnTetePage from "@/components/EnTetePage.astro";
+import Base from "@/layouts/Base.astro";
+
+interface Props {
+  page: CollectionEntry<"pages">;
+}
+const { page } = Astro.props;
+const { Content } = await render(page);
+---
+
+<Base titre={page.data.seoTitre} description={page.data.description}>
+  <EnTetePage surtitre="Informations" titre={page.data.titre} />
+  <div class="conteneur pb-section">
+    <div class="grille">
+      <article class="prose-napo texte-long col-span-12 lg:col-span-7 lg:col-start-6">
+        <Content />
+      </article>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .texte-long {
+    max-width: 44rem;
+  }
+
+  .texte-long :global(h2) {
+    margin-top: 2.5rem;
+    color: var(--color-marine);
+  }
+
+  .texte-long :global(h2:first-child) {
+    margin-top: 0;
+  }
+</style>

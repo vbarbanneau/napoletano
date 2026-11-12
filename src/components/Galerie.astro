@@ -1,0 +1,183 @@
+---
+import { getImage } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import Photo from "@/components/Photo.astro";
+import { ALTS, type NomPhoto, photo } from "@/lib/photos";
+
+interface Props {
+  photos: NomPhoto[];
+  /** « carrousel » : bande glissable (Embla) ; « grille » : mur de photos en colonnes. */
+  variante?: "carrousel" | "grille";
+  label: string;
+}
+const { photos, variante = "carrousel", label } = Astro.props;
+
+// Version agrandie pour PhotoSwipe (le lien fonctionne aussi sans JavaScript).
+const items = await Promise.all(
+  photos.map(async (nom) => {
+    const src = photo(nom);
+    const largeur = Math.min(2000, src.width);
+    const grand = await getImage({ src, width: largeur, format: "webp", quality: 78 });
+    return {
+      nom,
+      href: grand.src,
+      largeur,
+      hauteur: Math.round((src.height / src.width) * largeur),
+      paysage: src.width > src.height,
+    };
+  }),
+);
+---
+
+{
+  variante === "carrousel" ? (
+    <div class="carrousel" data-galerie="carrousel" aria-roledescription="carrousel" aria-label={label}>
+      <div class="carrousel-fenetre" data-embla>
+        <ul class="carrousel-piste">
+          {items.map((it, i) => (
+            <li
+              class:list={["carrousel-diapo", { "diapo-paysage": it.paysage }]}
+              aria-roledescription="diapositive"
+              aria-label={`${i + 1} sur ${items.length}`}
+            >
+              <a
+                href={it.href}
+                data-pswp-width={it.largeur}
+                data-pswp-height={it.hauteur}
+                class="block h-full"
+                aria-label={`Agrandir : ${ALTS[it.nom]}`}
+              >
+                <Photo
+                  nom={it.nom}
+                  sizes={it.paysage ? "(min-width: 64rem) 50vw, 85vw" : "(min-width: 64rem) 26vw, 70vw"}
+                  largeurs={[400, 640, 960, 1280]}
+                  class="relative h-full"
+                  imgClass="transition-transform duration-700 ease-[var(--ease-power3)] hover:scale-[1.03]"
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="carrousel-commandes conteneur" data-commandes hidden>
+        <button type="button" class="fleche" data-precedent aria-label="Photo précédente">
+          <Icon name="lucide:chevron-left" class="size-5" aria-hidden="true" />
+        </button>
+        <button type="button" class="fleche" data-suivant aria-label="Photo suivante">
+          <Icon name="lucide:chevron-right" class="size-5" aria-hidden="true" />
+        </button>
+      </div>
+    </div>
+  ) : (
+    <ul class="mur" data-galerie="grille" aria-label={label}>
+      {items.map((it) => (
+        <li class="mur-item">
+          <a
+            href={it.href}
+            data-pswp-width={it.largeur}
+            data-pswp-height={it.hauteur}
+            class="block"
+            aria-label={`Agrandir : ${ALTS[it.nom]}`}
+          >
+            <Photo
+              nom={it.nom}
+              sizes="(min-width: 64rem) 32vw, (min-width: 40rem) 48vw, 100vw"
+              largeurs={[400, 640, 960, 1280]}
+              class:list={["relative", it.paysage ? "aspect-[4/3]" : "aspect-[3/4]"]}
+              imgClass="transition-transform duration-700 ease-[var(--ease-power3)] hover:scale-[1.03]"
+              revele
+            />
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  .carrousel-fenetre {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-inline: var(--spacing-marge);
+    scroll-padding-inline: var(--spacing-marge);
+  }
+
+  :global(.js) .carrousel-fenetre[data-embla-pret] {
+    overflow: hidden;
+  }
+
+  .carrousel-piste {
+    display: flex;
+    gap: var(--spacing-gouttiere);
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .carrousel-diapo {
+    flex: 0 0 auto;
+    width: min(70vw, 26rem);
+    aspect-ratio: 3 / 4;
+    scroll-snap-align: start;
+  }
+
+  .diapo-paysage {
+    width: min(85vw, 52rem);
+  }
+
+  .carrousel-commandes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .carrousel-commandes[hidden] {
+    display: none;
+  }
+
+  .fleche {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    cursor: pointer;
+    transition:
+      background-color 0.3s,
+      color 0.3s,
+      opacity 0.3s;
+  }
+
+  .fleche:hover {
+    background: var(--color-marine);
+    color: var(--color-lait);
+  }
+
+  .fleche:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .mur {
+    columns: 1;
+    column-gap: var(--spacing-gouttiere);
+  }
+
+  @media (min-width: 40rem) {
+    .mur {
+      columns: 2;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .mur {
+      columns: 3;
+    }
+  }
+
+  .mur-item {
+    break-inside: avoid;
+    margin-bottom: var(--spacing-gouttiere);
+  }
+</style>
