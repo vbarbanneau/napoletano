@@ -4,12 +4,12 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 import icon from "astro-icon";
 
-// Aperçu GitHub Pages (APERCU=1, voir scripts/publier-apercu.mjs) : servi sous /napoletano-site/, non indexé.
+// Aperçu GitHub Pages (APERCU=1, voir scripts/publier-apercu.mjs) : servi sous /napoletano/, non indexé.
 const apercu = process.env.APERCU === "1";
 
 export default defineConfig({
   site: apercu ? "https://vbarbanneau.github.io" : "https://www.napoletanodeauville.com",
-  base: apercu ? "/napoletano-site" : "/",
+  base: apercu ? "/napoletano" : "/",
   integrations: [
     // Seules les icônes utilisées sont embarquées.
     icon({

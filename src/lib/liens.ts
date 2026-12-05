@@ -12,7 +12,7 @@ export function lienItineraire(i: Infos) {
 
 /**
  * Chemin interne préfixé par la base du site : « / » en local et sur le vrai domaine,
- * « /napoletano-site/ » sur l'aperçu GitHub Pages. Toujours passer par ici pour un lien interne.
+ * « /napoletano/ » sur l'aperçu GitHub Pages. Toujours passer par ici pour un lien interne.
  */
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 export const lien = (chemin: string) => `${BASE}${chemin}`;

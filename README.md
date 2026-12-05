@@ -97,7 +97,7 @@ Le dossier `dist/` contient des fichiers statiques à copier chez n'importe quel
 npm run publier:apercu
 ```
 
-Construit le site sous `/napoletano-site/` et le pousse sur la branche `gh-pages`. L'aperçu est visible sur <https://vbarbanneau.github.io/napoletano-site/>. Il n'est pas indexé par les moteurs de recherche (`noindex` et `robots.txt` fermé) et n'a pas les redirections Wix.
+Construit le site sous `/napoletano/` et le pousse sur la branche `gh-pages`. L'aperçu est visible sur <https://vbarbanneau.github.io/napoletano/>. Il n'est pas indexé par les moteurs de recherche (`noindex` et `robots.txt` fermé) et n'a pas les redirections Wix.
 
 Dans le code, un lien interne passe toujours par `lien("/chemin")` (`src/lib/liens.ts`), sinon il casse sur l'aperçu.
 

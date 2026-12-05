@@ -1,6 +1,6 @@
 // Publie l'aperçu du site sur GitHub Pages (branche gh-pages du dépôt « origin »).
 // Usage : npm run publier:apercu
-// Le build est fait avec APERCU=1 : servi sous /napoletano-site/, noindex, robots.txt fermé.
+// Le build est fait avec APERCU=1 : servi sous /napoletano/, noindex, robots.txt fermé.
 import { execFileSync } from "node:child_process";
 import { rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -31,4 +31,4 @@ git(["commit", "-q", "-m", `Aperçu du site (${version})`]);
 git(["push", "-q", "--force", origine, "gh-pages"]);
 rmSync(join(dist, ".git"), { recursive: true, force: true });
 
-console.log("Aperçu publié : https://vbarbanneau.github.io/napoletano-site/");
+console.log("Aperçu publié : https://vbarbanneau.github.io/napoletano/");
