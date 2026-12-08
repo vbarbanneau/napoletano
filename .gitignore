@@ -9,3 +9,4 @@ _source/*
 .cache/
 # Captures d'audit : lourdes, régénérées par l'audit, gardées en local seulement.
 docs/captures/
+_apercu/

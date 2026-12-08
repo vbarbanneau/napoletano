@@ -97,7 +97,13 @@ Le dossier `dist/` contient des fichiers statiques à copier chez n'importe quel
 npm run publier:apercu
 ```
 
-Construit le site sous `/napoletano/` et le pousse sur la branche `gh-pages`. L'aperçu est visible sur <https://vbarbanneau.github.io/napoletano/>. Il n'est pas indexé par les moteurs de recherche (`noindex` et `robots.txt` fermé) et n'a pas les redirections Wix.
+Construit le site sous `/napoletano/`, chiffre chaque page HTML avec un mot de passe ([StatiCrypt](https://github.com/robinmoisson/staticrypt) 3.5.4) et pousse le résultat sur la branche `gh-pages`. L'aperçu est visible sur <https://vbarbanneau.github.io/napoletano/>, **après saisie du mot de passe**. Il n'est pas indexé par les moteurs de recherche (`noindex` et `robots.txt` fermé) et n'a pas les redirections Wix.
+
+- Le mot de passe est lu dans `%USERPROFILE%\.sites-apercus\napoletano.txt`. Il n'est jamais dans le dépôt.
+- L'écran de mot de passe est `scripts/apercu-protege.html`. « Se souvenir de moi » (coché par défaut) évite de le ressaisir sur les autres pages.
+- Les CSS, scripts et images ne sont pas chiffrés : ils restent lisibles par qui connaît leur adresse.
+- `npm run publier:apercu -- --local` prépare l'aperçu chiffré dans `_apercu/` sans le publier.
+- `.staticrypt.json` contient le sel du chiffrement (pas un secret) : le garder fixe évite de redemander le mot de passe après chaque publication.
 
 Dans le code, un lien interne passe toujours par `lien("/chemin")` (`src/lib/liens.ts`), sinon il casse sur l'aperçu.
 
